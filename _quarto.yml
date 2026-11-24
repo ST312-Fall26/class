@@ -24,6 +24,8 @@ website:
             text: "Rubric Assignment Format"
           - href: hw3.qmd
             text: "Homework-3"
+          - href: hw3_sa.qmd
+            text: "Homework-3 Solutions"
           - href: homework4.qmd
             text: "Optional Homework-4"
           #- href: stat-exp.qmd
@@ -91,6 +93,8 @@ website:
             text: "Day-24"
           - href: slopeinf226.qmd
             text: "Day-25"
+          - href: int-reg.qmd
+            text: "Day-26"
 format:
   html:
     theme: cosmo

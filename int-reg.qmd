@@ -1,0 +1,502 @@
+---
+title: "ST312: Regression Inference (10)"
+date: "November 24, 2026"
+execute:
+  echo: false
+  message: false
+  warning: false
+format: 
+  revealjs:
+    theme: [dark, slides.scss]
+filters: 
+- webr
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+## Checklist{.smaller}
+
+```{r}
+#| echo: false
+
+library(tidyverse)
+library(palmerpenguins)
+library(broom)
+library(kableExtra)
+
+model1 <- lm(flipper_length_mm ~ bill_length_mm, data = penguins)
+
+```
+
+-- Homework-3 key is posted
+
+-- Rubric assignment is out now; due 11-27
+    
+-- Don't forget about the Statistics Experience (12-1)
+
+-- Final Exam 
+
+    > December 3rd 3:30pm in our classroom
+    > Cumulative with a focus on unit-III
+    
+-- Optional Homework-4 coming 
+
+    > + 3 EC on the Final 
+    > Help you study for regression 
+    > key will be posted
+    
+-- Please do the course evaluation if you haven't!
+
+-- Keep those questions coming!
+
+## Warm-up
+
+What's the difference between...
+
+-- Simple Linear Regression
+
+-- Multiple Linear Regression (additive)
+
+-- Multiple Linear Regression (interaction)
+
+## Additive vs Interaction 
+
+-- Additive -
+
+-- Interaction -
+
+## Additive vs Interaction 
+
+These have the same meanings as they did in two-way ANOVA!
+
+## We can test nested models!
+
+The idea is to...
+
+...see if the reduction in unexplained variance (the reduction in Residual Sum of Squares, RSS) when moving from $Model_\text{reduced}$ to $Model_\text{Full}$ is statistically significant.
+
+## Test Statistic 
+
+$$F = \frac{(\text{RSS}_R - \text{RSS}_F) / (\text{df}_R - \text{df}_F)}{\text{MSE}_F}$$
+
+
+## Context{.smaller} 
+
+I want us to draw different scenarios to help us cement our understandings of additive/interaction definitions!
+
+```{r}
+#| echo: false
+
+penguins |>
+  ggplot(
+    aes(x = bill_length_mm, y = flipper_length_mm, color = species)
+  ) +
+  geom_point(alpha = 0) +
+  labs(x = "Bill Length (mm)",
+       y = "Flipper Length (mm)")
+```
+
+## Context{.smaller} 
+
+Suppose we are interested in `flipper length (mm)`, and its relationship with `bill length (mm)`. We are also going to include `species` in the model. 
+
+-- Draw a hypothetical scenario where `flipper length (mm)` and `bill length` have an additive effect, with `species` in the model. Include `species` having a significant effect on `flipper length (mm)` as well. 
+
+-- Draw a hypothetical scenario where `flipper length (mm)` and `bill length` have an additive effect, with `species` in the model. In this scenario, assume that `species` does not have a significant relationship with `flipper length (mm)`. 
+
+## Context{.smaller} 
+
+Suppose we are interested in `flipper length (mm)`, and its relationship with `bill length (mm)`. We are also going to include `species` in the model. 
+
+-- Draw a hypothetical scenario where the relationship between `flipper length (mm)` and `bill length (mm)` has an interaction effect with `species`. 
+
+## Multiple Linear Regression (interaction)
+
+First, let's write out the estimated model for practice.
+
+
+```{r}
+#| echo: false
+
+library(tidyverse)
+library(palmerpenguins)
+
+# 1. Load, clean, and prepare data 
+penguins_data <- penguins %>%
+  drop_na(flipper_length_mm, bill_length_mm, species)
+
+# 2. Generate the Plot showing Three Non-Parallel Lines (Interaction Model)
+ggplot(penguins_data, aes(x = bill_length_mm, y = flipper_length_mm, color = species)) +
+  
+  # A. Plot the original data points
+  geom_point(size = 2, alpha = 0.7) +
+  
+  # B. Plot the three separate fitted lines 
+  # geom_smooth(method = "lm") fits a separate line for each color group (species),
+  # which correctly reflects the different slopes and intercepts of the interaction model.
+  geom_smooth(method = "lm", se = FALSE, linewidth = 1.5) +
+  
+  labs(
+    title = "Fitted Lines for the Full Interaction Model",
+    subtitle = "Relationship between Flipper Length and Bill Length differs by Species",
+    x = "Bill Length (mm)",
+    y = "Flipper Length (mm)"
+  ) +
+  theme_minimal() +
+  scale_color_discrete(name = "Penguin Species")
+```
+
+## Model Output{.smaller}
+
+```{r}
+#| echo: false
+model3 <- lm(flipper_length_mm ~ species*bill_length_mm, data = penguins)
+
+tidy(model3)
+```
+
+What does .591 mean?
+
+## Interpretation 
+
+.591 - It represents how much steeper the Gentoo slope is compared to the Adelie slope.
+
+For every 1 mm increase in bill length, the estimated mean increase in flipper length is 0.591 mm greater for Gentoo penguins than for Adelie penguins, on average.
+
+# Questions 
+
+## Hypothesis Testing 
+
+I want to test the interaction effect!
+
+$Ho:$
+
+$Ha:$
+
+## Visually (interaction)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+# 1. Load, clean, and prepare data 
+penguins_data <- penguins %>%
+  drop_na(flipper_length_mm, bill_length_mm, species)
+
+# 2. Fit the FULL INTERACTION Model
+# The '*' operator specifies main effects AND the interaction term.
+# This model fits three lines with different slopes AND different intercepts.
+model_full_interaction <- lm(flipper_length_mm ~ bill_length_mm * species, data = penguins_data)
+
+# 3. Add model components (Predicted Y and Residuals) to the data frame
+plot_data_interaction <- penguins_data %>%
+  mutate(
+    # Use predict() to get the fitted Y values for each point
+    Predicted_FL = predict(model_full_interaction, newdata = penguins_data),
+    Residuals = residuals(model_full_interaction)
+  )
+
+# 4. Generate the Plot showing Three Non-Parallel Lines (Interaction Model)
+ggplot(plot_data_interaction, aes(x = bill_length_mm, y = flipper_length_mm, color = species)) +
+  
+  # A. Draw the Residuals as vertical lines (error relative to its own species line)
+  geom_segment(
+    aes(xend = bill_length_mm, yend = Predicted_FL),
+    color = "black", 
+    linetype = "dotted", 
+    alpha = 1
+  ) +
+  
+  # B. Plot the original data points
+  geom_point(size = 2, alpha = 0.7) +
+  
+  # C. Plot the three separate fitted lines 
+  # geom_smooth(method = "lm") correctly uses the global color=species aesthetic
+  # to fit and display three different lines, reflecting the interaction model.
+  geom_smooth(method = "lm", se = FALSE, linewidth = 1.5) +
+  
+  labs(
+    title = "Residuals for the FULL INTERACTION Model",
+    subtitle = "Fitted Lines: Flipper Length ~ Bill Length * Species (Different Slopes and Intercepts)",
+    x = "Bill Length (mm)",
+    y = "Flipper Length (mm)"
+  ) +
+  theme_minimal() +
+  scale_color_discrete(name = "Penguin Species")
+```
+
+
+## Visually (additive)
+
+```{r}
+#| echo: false
+library(tidyverse)
+library(palmerpenguins)
+
+# 1. Load, clean, and prepare data 
+penguins_data <- penguins %>%
+  drop_na(flipper_length_mm, bill_length_mm, species)
+
+# 2. Fit the Full ADDITIVE Model
+# This calculates the single best slope for bill_length_mm and three intercepts.
+model_full_additive <- lm(flipper_length_mm ~ bill_length_mm + species, data = penguins_data)
+
+# 3. Add model components (Predicted Y and Residuals) to the data frame
+plot_data_additive <- penguins_data %>%
+  mutate(
+    # Use predict() to get the fitted Y values for each point
+    Predicted_FL = predict(model_full_additive, newdata = penguins_data),
+    Residuals = residuals(model_full_additive)
+  )
+
+# 4. Generate the Plot with Forced Parallel Lines
+ggplot(plot_data_additive, aes(x = bill_length_mm, y = flipper_length_mm, color = species)) +
+  
+  # A. Plot the original data points
+  geom_point(size = 2, alpha = 0.7) +
+  
+  # B. Draw the Residuals as vertical lines
+  geom_segment(
+    aes(xend = bill_length_mm, yend = Predicted_FL),
+    color = "black", 
+    linetype = "dotted", 
+    alpha = 0.8
+  ) +
+  
+  # C. CRITICAL STEP: Use geom_line to plot the Predicted_FL against the Bill_Length
+  # This forces the lines to follow the exact predicted values from the fitted additive model.
+  # The lines are guaranteed to be parallel.
+  geom_line(aes(y = Predicted_FL), linewidth = 1.5) +
+  
+  labs(
+    title = "Residuals for the FULL ADDITIVE Model (Forced Parallel Lines)",
+    subtitle = "Fitted Lines: Flipper Length ~ Bill Length + Species",
+    x = "Bill Length (mm)",
+    y = "Flipper Length (mm)"
+  ) +
+  theme_minimal() +
+  scale_color_discrete(name = "Penguin Species")
+```
+
+## Test Statistic 
+
+$$F = \frac{(\text{RSS}_R - \text{RSS}_F) / (\text{df}_R - \text{df}_F)}{\text{MSE}_F}$$
+
+## Test statistic{.smaller}
+
+```{r}
+#| echo: false
+# 1. Fit the Reduced Model (MR: Flipper Length ~ Bill Length)
+model_reduced <- lm(flipper_length_mm ~ bill_length_mm + species, data = penguins)
+
+# 2. Fit the Full Model (MF: Flipper Length ~ Bill Length + Species)
+model_full <- lm(flipper_length_mm ~ bill_length_mm * species, data = penguins)
+
+# 3. Perform the Model Comparison F-test
+anova(model_reduced, model_full)
+```
+
+Note: The $MSE_\text{error}$ is the denominator of your F-statistic.
+
+## degrees of freedom 
+
+$df_1 = p_{\text{interaction}} - p_{\text{additive}} = 6 - 4 = 2$
+
+$df_2 = n - p_{\text{interaction}} = 342 - 6 = 336$
+
+$F \sim F_{2,336}$
+
+# other variables 
+
+## Additive model{.smaller}
+
+```{r}
+#| echo: false 
+#| warning: false 
+
+
+# install.packages(c("tidyverse", "plotly", "palmerpenguins"))
+library(tidyverse)
+library(plotly)
+library(palmerpenguins)
+
+# 1. Prepare Data
+plot_data <- penguins %>%
+  select(flipper_length_mm, bill_length_mm, bill_depth_mm, species) %>%
+  drop_na()
+
+# 2. Fit the Additive Model
+# Flipper Length (Z) as a function of Bill Length (X) and Bill Depth (Y)
+model_3da <- lm(flipper_length_mm ~ bill_length_mm + bill_depth_mm, data = plot_data)
+tidy(model_3da)
+```
+
+## Visually{.smaller}
+
+```{r}
+#| echo: false 
+#| warning: false
+# 3. Create a Grid for the Fitted Plane
+# We need points to define the predicted plane across the range of the predictors.
+x_range <- range(plot_data$bill_length_mm)
+y_range <- range(plot_data$bill_depth_mm)
+
+x_grid <- seq(x_range[1], x_range[2], length.out = 30)
+y_grid <- seq(y_range[1], y_range[2], length.out = 30)
+
+# Create a data frame for the plane's prediction grid
+plane_data <- expand.grid(bill_length_mm = x_grid, bill_depth_mm = y_grid)
+
+# Predict Flipper Length (Z) for every point on the grid
+plane_data$z_plane <- predict(model_3da, newdata = plane_data)
+
+# Convert the predicted Z values into a matrix format required by add_surface
+z_matrix <- matrix(plane_data$z_plane, nrow = 30, ncol = 30, byrow = TRUE)
+
+# 4. Create the Interactive 3D Plot
+plot_ly(plot_data, x = ~bill_length_mm, y = ~bill_depth_mm, z = ~flipper_length_mm, 
+        color = ~species, marker = list(size = 4, opacity = 0.7)) %>%
+  
+  # Add the Scatter Points
+  add_markers(name = "Observed Data") %>%
+  
+  # Add the Fitted Regression Plane
+  add_surface(z = z_matrix, 
+              x = x_grid, 
+              y = y_grid, 
+              opacity = 0.5, 
+              colors = "lightblue", 
+              name = "Fitted Plane") %>%
+              
+  # Set Axis Titles
+  layout(scene = list(
+    xaxis = list(title = "Bill Length (X)"),
+    yaxis = list(title = "Bill Depth (Y)"),
+    zaxis = list(title = "Flipper Length (Z)")
+  ))
+```
+
+## Interaction Model{.smaller} 
+
+```{r}
+#| echo: false 
+#| warning: false
+# install.packages(c("tidyverse", "plotly", "palmerpenguins"))
+library(tidyverse)
+library(plotly)
+library(palmerpenguins)
+
+# 1. Prepare Data
+plot_data <- penguins %>%
+  select(flipper_length_mm, bill_length_mm, bill_depth_mm, species) %>%
+  drop_na()
+
+# 2. Fit the Full Interaction Model
+# This model allows the slopes (effect of bill_length and bill_depth) to vary by species.
+model_interaction <- lm(flipper_length_mm ~ bill_length_mm * bill_depth_mm, data = plot_data)
+
+tidy(model_interaction)
+```
+
+## Interaction Model 
+
+```{r}
+#| echo: false
+#| warning: false
+
+# 1. Create the interaction model
+model_3d <- lm(flipper_length_mm ~ bill_length_mm * bill_depth_mm,
+               data = plot_data)
+
+# 2. Create a Grid for the Fitted Plane
+x_range <- range(plot_data$bill_length_mm)
+y_range <- range(plot_data$bill_depth_mm)
+
+x_grid <- seq(x_range[1], x_range[2], length.out = 30)
+y_grid <- seq(y_range[1], y_range[2], length.out = 30)
+
+# 3. Create a data frame for the plane's prediction grid
+plane_data <- expand.grid(
+  bill_length_mm = x_grid,
+  bill_depth_mm = y_grid
+)
+
+# 4. Predict Flipper Length (Z) for every point on the grid
+plane_data$z_plane <- predict(model_3d, newdata = plane_data)
+
+# 5. Convert predicted Z values into a matrix
+z_matrix <- matrix(
+  plane_data$z_plane,
+  nrow = 30,
+  ncol = 30,
+  byrow = TRUE
+)
+
+# 6. Create the Interactive 3D Plot
+plot_ly(
+  plot_data,
+  x = ~bill_length_mm,
+  y = ~bill_depth_mm,
+  z = ~flipper_length_mm,
+  color = ~species,
+  marker = list(size = 4, opacity = 0.7)
+) %>%
+
+  add_markers(name = "Observed Data") %>%
+
+  add_surface(
+    z = z_matrix,
+    x = x_grid,
+    y = y_grid,
+    opacity = 0.5,
+    colors = "lightblue",
+    name = "Interaction Model"
+  ) %>%
+
+  layout(scene = list(
+    xaxis = list(title = "Bill Length (X)"),
+    yaxis = list(title = "Bill Depth (Y)"),
+    zaxis = list(title = "Flipper Length (Z)")
+  ))
+```
+
+## Hypothesis Test{.smaller} 
+
+What is this telling us?
+
+```{r}
+#| echo: false
+anova(model_3da, model_interaction)
+```
+
+
+## Notes
+
+Multiple linear regression allows us to have a combination of both categorical and quantitative explanatory variables. We are not limited to have 1 of each!
+
+# Questions 
+
+## Review{.smaller} 
+
+-- One-way ANOVA
+
+-- Chi-square test
+
+-- Two-way ANOVA
+
+-- Simple linear regression
+
+-- Multiple linear regression
+
+## Exploration 
+
+```{webr-r}
+library(palmerpenguins)
+
+
+```
+
+
+
+

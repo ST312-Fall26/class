@@ -408,9 +408,9 @@ $H_0: (\alpha\beta)_{jk} = 0 \text{ for all } j \text{ and } k$
 
 $H_a: (\alpha\beta)_{ij} \neq 0 \text{ for at least one pair of } (j, k)$
 
-where i = Adelie, Chinstrap, and Gentoo 
+where j = Adelie, Chinstrap, and Gentoo 
 
-where j = Male, Female
+where k = Male, Female
 
 ## Assumptions 
 

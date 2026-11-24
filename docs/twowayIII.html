@@ -250,7 +250,7 @@
 <h2>Hypotheses</h2>
 <p>We now want to test to see if the more complicated model is “worth it” / detectable (is there an interaction present)</p>
 <p><span class="math inline">\(H_0: (\alpha\beta)_{jk} = 0 \text{ for all } j \text{ and } k\)</span></p>
-<p><span class="math inline">\(H_a: (\alpha\beta)_{ij} \neq 0 \text{ for at least one pair of } (j, k)\)</span></p>
+<p><span class="math inline">\(H_a: (\alpha\beta)_{jk} \neq 0 \text{ for at least one pair of } (j, k)\)</span></p>
 <p>where i = Adelie, Chinstrap, and Gentoo</p>
 <p>where j = Male, Female</p>
 </section>
@@ -290,7 +290,7 @@
 <section id="ssaxb" class="slide level2 smaller">
 <h2>SSaxb</h2>
 <p>The interaction sum of squares measures how much the cell means deviate from what we would predict if the effects of the two factors were simply additive.</p>
-<p><span class="math inline">\(SS_{AB} = \sum_{i=1}^{a}\sum_{j=1}^{b} n_{ij}(\bar{x}_{ij} - \bar{x}_{i\cdot} - \bar{x}_{\cdot j} + \bar{x}_{\cdot\cdot})^2\)</span></p>
+<p><span class="math inline">\(SS_{AB} = \sum_{j=1}^{a}\sum_{k=1}^{b} n_{jk}(\bar{x}_{jk} - \bar{x}_{j\cdot} - \bar{x}_{\cdot k} + \bar{x}_{\cdot\cdot})^2\)</span></p>
 <ol type="1">
 <li><p><span class="math inline">\(\bar{x}_{jk}\)</span> = Mean for the combination of Factor A level <span class="math inline">\(j\)</span> and Factor B level <span class="math inline">\(k\)</span></p></li>
 <li><p><span class="math inline">\(\bar{x}_{j\cdot}\)</span> = Mean for Factor A level <span class="math inline">\(j\)</span></p></li>
@@ -309,7 +309,7 @@
 <h2>Statistic (MSE)</h2>
 <p><span class="math display">\[F_{A \times B} = \frac{MS_{A \times B}}{MS_{Error}}\]</span></p>
 <p><span class="math display">\[\mathbf{MS_{Error} = \frac{SS_{Error}}{df_{Error}}}\]</span></p>
-<p><span class="math display">\[\mathbf{SS_{Error} = \sum_{i=1}^{a} \sum_{j=1}^{b} \sum_{k=1}^{n} (Y_{ijk} - \bar{Y}_{ij})^2}\]</span></p>
+<p><span class="math display">\[\mathbf{SS_{Error} = \sum_{i=1}^{a} \sum_{j=1}^{b} \sum_{k=1}^{n} (Y_{ijk} - \bar{Y}_{jk})^2}\]</span></p>
 <p><span class="math display">\[\mathbf{df_{Error} = ab(n - 1)}\]</span></p>
 </section>
 <section id="visually" class="slide level2 smaller">
@@ -363,7 +363,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p>For demonstration purposes, we are going to remove the interaction term from the model, and test the main effect!</p>
 <p>– We can test for the significance of main effect A (given B is in the model) &lt;- Let’s do this now</p>
 <p>– We can test for the significance of main effect B (given A is in the model)</p>
-<p><strong>RQ: Is there a relationship between Sex and Flipper Length, give Species is in our model?</strong></p>
+<p><strong>RQ: Is there a relationship between Species and Flipper Length, give Sex is in our model?</strong></p>
 </section>
 <section id="what-does-this-look-like" class="slide level2">
 <h2>What does this look like?</h2>
@@ -375,14 +375,14 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <img data-src="twowayIII_files/figure-revealjs/unnamed-chunk-10-1.png" width="960" class="r-stretch"></section>
 <section id="model-notation" class="slide level2">
 <h2>Model notation</h2>
-<p>Additive model: <span class="math display">\[\mathbf{Y_{ijk} = \mu + \alpha_i + \beta_j  + \epsilon_{ijk}}\]</span></p>
+<p>Additive model: <span class="math display">\[\mathbf{Y_{ijk} = \mu + \alpha_j + \beta_k  + \epsilon_{ijk}}\]</span></p>
 <p>Write out the null and alternative hypothesis to test to see if Species has a significant impact on flipper length, given Sex is in the model.</p>
 </section>
 <section id="hypothesis" class="slide level2">
 <h2>Hypothesis</h2>
-<p>Ho: <span class="math inline">\(\alpha_i = 0\)</span>, given sex is in the model.</p>
-<p>Ha: At least one <span class="math inline">\(\alpha_i \neq 0\)</span>, given sex is in the model.</p>
-<p>where i = Adelie, Chinstrap, Gentoo</p>
+<p>Ho: <span class="math inline">\(\alpha_j = 0\)</span>, given sex is in the model.</p>
+<p>Ha: At least one <span class="math inline">\(\alpha_j \neq 0\)</span>, given sex is in the model.</p>
+<p>where j = Adelie, Chinstrap, Gentoo</p>
 </section>
 <section id="assumptions-1" class="slide level2">
 <h2>Assumptions</h2>

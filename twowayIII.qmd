@@ -153,7 +153,7 @@ We now want to test to see if the more complicated model is "worth it" / detecta
 
 $H_0: (\alpha\beta)_{jk} = 0 \text{ for all } j \text{ and } k$
 
-$H_a: (\alpha\beta)_{ij} \neq 0 \text{ for at least one pair of } (j, k)$
+$H_a: (\alpha\beta)_{jk} \neq 0 \text{ for at least one pair of } (j, k)$
 
 where i = Adelie, Chinstrap, and Gentoo 
 
@@ -432,7 +432,7 @@ print(p)
 
 The interaction sum of squares measures how much the cell means deviate from what we would predict if the effects of the two factors were simply additive.
 
-$SS_{AB} = \sum_{i=1}^{a}\sum_{j=1}^{b} n_{ij}(\bar{x}_{ij} - \bar{x}_{i\cdot} - \bar{x}_{\cdot j} + \bar{x}_{\cdot\cdot})^2$
+$SS_{AB} = \sum_{j=1}^{a}\sum_{k=1}^{b} n_{jk}(\bar{x}_{jk} - \bar{x}_{j\cdot} - \bar{x}_{\cdot k} + \bar{x}_{\cdot\cdot})^2$
 
 1. $\bar{x}_{jk}$ = Mean for the combination of Factor A level $j$ and Factor B level $k$
 
@@ -461,7 +461,7 @@ $$F_{A \times B} = \frac{MS_{A \times B}}{MS_{Error}}$$
 
 $$\mathbf{MS_{Error} = \frac{SS_{Error}}{df_{Error}}}$$
 
-$$\mathbf{SS_{Error} = \sum_{i=1}^{a} \sum_{j=1}^{b} \sum_{k=1}^{n} (Y_{ijk} - \bar{Y}_{ij})^2}$$
+$$\mathbf{SS_{Error} = \sum_{i=1}^{a} \sum_{j=1}^{b} \sum_{k=1}^{n} (Y_{ijk} - \bar{Y}_{jk})^2}$$
 
 
 $$\mathbf{df_{Error} = ab(n - 1)}$$
@@ -586,7 +586,7 @@ For demonstration purposes, we are going to remove the interaction term from the
 
 -- We can test for the significance of main effect B (given A is in the model)
 
-**RQ: Is there a relationship between Sex and Flipper Length, give Species is in our model?**
+**RQ: Is there a relationship between Species and Flipper Length, give Sex is in our model?**
 
 ## What does this look like?
 
@@ -691,17 +691,17 @@ plot_sex
 
 ## Model notation 
 
-Additive model: $$\mathbf{Y_{ijk} = \mu + \alpha_i + \beta_j  + \epsilon_{ijk}}$$
+Additive model: $$\mathbf{Y_{ijk} = \mu + \alpha_j + \beta_k  + \epsilon_{ijk}}$$
 
 Write out the null and alternative hypothesis to test to see if Species has a significant impact on flipper length, given Sex is in the model.
 
 ## Hypothesis
 
-Ho: $\alpha_i = 0$, given sex is in the model.
+Ho: $\alpha_j = 0$, given sex is in the model.
 
-Ha: At least one $\alpha_i \neq 0$, given sex is in the model.
+Ha: At least one $\alpha_j \neq 0$, given sex is in the model.
 
-where i = Adelie, Chinstrap, Gentoo 
+where j = Adelie, Chinstrap, Gentoo 
 
 ## Assumptions
 

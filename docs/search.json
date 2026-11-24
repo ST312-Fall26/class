@@ -1016,7 +1016,7 @@
     "href": "twowayII.html#hypotheses-1",
     "title": "ST312: Two-way ANOVA (13)",
     "section": "Hypotheses",
-    "text": "Hypotheses\nWe now want to test to see if the more complicated model is worth it (is there an interaction present)\n\\(H_0: (\\alpha\\beta)_{jk} = 0 \\text{ for all } j \\text{ and } k\\)\n\\(H_a: (\\alpha\\beta)_{ij} \\neq 0 \\text{ for at least one pair of } (j, k)\\)\nwhere i = Adelie, Chinstrap, and Gentoo\nwhere j = Male, Female",
+    "text": "Hypotheses\nWe now want to test to see if the more complicated model is worth it (is there an interaction present)\n\\(H_0: (\\alpha\\beta)_{jk} = 0 \\text{ for all } j \\text{ and } k\\)\n\\(H_a: (\\alpha\\beta)_{ij} \\neq 0 \\text{ for at least one pair of } (j, k)\\)\nwhere j = Adelie, Chinstrap, and Gentoo\nwhere k = Male, Female",
     "crumbs": [
       "Slides",
       "Day-21"
@@ -2330,6 +2330,13 @@
       "Slides",
       "Day-19"
     ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "ST312 webR assignments",
+    "section": "",
+    "text": "Welcome to ST312\nThis is a home base for our slides and homework assignments.\nThis space allows you to search our slides for key words, so you can quickly find a topic when studying!"
   },
   {
     "objectID": "hw2_sa.html",
@@ -10906,11 +10913,290 @@
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "ST312 webR assignments",
-    "section": "",
-    "text": "Welcome to ST312\nThis is a home base for our slides and homework assignments.\nThis space allows you to search our slides for key words, so you can quickly find a topic when studying!"
+    "objectID": "int-reg.html#checklist",
+    "href": "int-reg.html#checklist",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Checklist",
+    "text": "Checklist\n– Homework-3 key is posted\n– Rubric assignment is out now; due 11-27\n– Don’t forget about the Statistics Experience (12-1)\n– Final Exam\n&gt; December 3rd 3:30pm in our classroom\n&gt; Cumulative with a focus on unit-III\n– Optional Homework-4 coming\n&gt; + 3 EC on the Final \n&gt; Help you study for regression \n&gt; key will be posted\n– Please do the course evaluation if you haven’t!\n– Keep those questions coming!",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#warm-up",
+    "href": "int-reg.html#warm-up",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Warm-up",
+    "text": "Warm-up\nWhat’s the difference between…\n– Simple Linear Regression\n– Multiple Linear Regression (additive)\n– Multiple Linear Regression (interaction)",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#additive-vs-interaction",
+    "href": "int-reg.html#additive-vs-interaction",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Additive vs Interaction",
+    "text": "Additive vs Interaction\n– Additive -\n– Interaction -",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#additive-vs-interaction-1",
+    "href": "int-reg.html#additive-vs-interaction-1",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Additive vs Interaction",
+    "text": "Additive vs Interaction\nThese have the same meanings as they did in two-way ANOVA!",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#we-can-test-nested-models",
+    "href": "int-reg.html#we-can-test-nested-models",
+    "title": "ST312: Regression Inference (10)",
+    "section": "We can test nested models!",
+    "text": "We can test nested models!\nThe idea is to…\n…see if the reduction in unexplained variance (the reduction in Residual Sum of Squares, RSS) when moving from \\(Model_\\text{reduced}\\) to \\(Model_\\text{Full}\\) is statistically significant.",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#test-statistic",
+    "href": "int-reg.html#test-statistic",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Test Statistic",
+    "text": "Test Statistic\n\\[F = \\frac{(\\text{RSS}_R - \\text{RSS}_F) / (\\text{df}_R - \\text{df}_F)}{\\text{MSE}_F}\\]",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#context",
+    "href": "int-reg.html#context",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Context",
+    "text": "Context\nI want us to draw different scenarios to help us cement our understandings of additive/interaction definitions!",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#context-1",
+    "href": "int-reg.html#context-1",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Context",
+    "text": "Context\nSuppose we are interested in flipper length (mm), and its relationship with bill length (mm). We are also going to include species in the model.\n– Draw a hypothetical scenario where flipper length (mm) and bill length have an additive effect, with species in the model. Include species having a significant effect on flipper length (mm) as well.\n– Draw a hypothetical scenario where flipper length (mm) and bill length have an additive effect, with species in the model. In this scenario, assume that species does not have a significant relationship with flipper length (mm).",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#context-2",
+    "href": "int-reg.html#context-2",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Context",
+    "text": "Context\nSuppose we are interested in flipper length (mm), and its relationship with bill length (mm). We are also going to include species in the model.\n– Draw a hypothetical scenario where the relationship between flipper length (mm) and bill length (mm) has an interaction effect with species.",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#multiple-linear-regression-interaction",
+    "href": "int-reg.html#multiple-linear-regression-interaction",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Multiple Linear Regression (interaction)",
+    "text": "Multiple Linear Regression (interaction)\nFirst, let’s write out the estimated model for practice.",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#model-output",
+    "href": "int-reg.html#model-output",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Model Output",
+    "text": "Model Output\n\n\n# A tibble: 6 × 5\n  term                            estimate std.error statistic  p.value\n  &lt;chr&gt;                              &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)                      159.        6.90     23.0   4.72e-71\n2 speciesChinstrap                 -12.3      12.5      -0.986 3.25e- 1\n3 speciesGentoo                     -7.83     10.6      -0.736 4.63e- 1\n4 bill_length_mm                     0.800     0.178     4.50  9.17e- 6\n5 speciesChinstrap:bill_length_mm    0.207     0.276     0.750 4.54e- 1\n6 speciesGentoo:bill_length_mm       0.591     0.246     2.40  1.67e- 2\n\n\nWhat does .591 mean?",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#interpretation",
+    "href": "int-reg.html#interpretation",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Interpretation",
+    "text": "Interpretation\n.591 - It represents how much steeper the Gentoo slope is compared to the Adelie slope.\nFor every 1 mm increase in bill length, the estimated mean increase in flipper length is 0.591 mm greater for Gentoo penguins than for Adelie penguins, on average.",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#hypothesis-testing",
+    "href": "int-reg.html#hypothesis-testing",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Hypothesis Testing",
+    "text": "Hypothesis Testing\nI want to test the interaction effect!\n\\(Ho:\\)\n\\(Ha:\\)",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#visually-interaction",
+    "href": "int-reg.html#visually-interaction",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Visually (interaction)",
+    "text": "Visually (interaction)",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#visually-additive",
+    "href": "int-reg.html#visually-additive",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Visually (additive)",
+    "text": "Visually (additive)",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#test-statistic-1",
+    "href": "int-reg.html#test-statistic-1",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Test Statistic",
+    "text": "Test Statistic\n\\[F = \\frac{(\\text{RSS}_R - \\text{RSS}_F) / (\\text{df}_R - \\text{df}_F)}{\\text{MSE}_F}\\]",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#test-statistic-2",
+    "href": "int-reg.html#test-statistic-2",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Test statistic",
+    "text": "Test statistic\n\n\nAnalysis of Variance Table\n\nModel 1: flipper_length_mm ~ bill_length_mm + species\nModel 2: flipper_length_mm ~ bill_length_mm * species\n  Res.Df   RSS Df Sum of Sq      F  Pr(&gt;F)  \n1    338 11471                              \n2    336 11272  2    199.66 2.9759 0.05235 .\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nNote: The \\(MSE_\\text{error}\\) is the denominator of your F-statistic.",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#degrees-of-freedom",
+    "href": "int-reg.html#degrees-of-freedom",
+    "title": "ST312: Regression Inference (10)",
+    "section": "degrees of freedom",
+    "text": "degrees of freedom\n\\(df_1 = p_{\\text{interaction}} - p_{\\text{additive}} = 6 - 4 = 2\\)\n\\(df_2 = n - p_{\\text{interaction}} = 342 - 6 = 336\\)\n\\(F \\sim F_{2,336}\\)",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#additive-model",
+    "href": "int-reg.html#additive-model",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Additive model",
+    "text": "Additive model\n\n\n# A tibble: 3 × 5\n  term           estimate std.error statistic   p.value\n  &lt;chr&gt;             &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)      194.      6.34        30.7 9.15e-100\n2 bill_length_mm     1.41    0.0880      16.1 1.31e- 43\n3 bill_depth_mm     -3.24    0.243      -13.3 8.59e- 33",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#visually",
+    "href": "int-reg.html#visually",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Visually",
+    "text": "Visually",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#interaction-model",
+    "href": "int-reg.html#interaction-model",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Interaction Model",
+    "text": "Interaction Model\n\n\n# A tibble: 4 × 5\n  term                         estimate std.error statistic  p.value\n  &lt;chr&gt;                           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)                  -120.      42.4        -2.84 4.85e- 3\n2 bill_length_mm                  8.37     0.932       8.98 1.94e-17\n3 bill_depth_mm                  14.5      2.37        6.09 3.03e- 9\n4 bill_length_mm:bill_depth_mm   -0.392    0.0524     -7.49 6.05e-13",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#interaction-model-1",
+    "href": "int-reg.html#interaction-model-1",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Interaction Model",
+    "text": "Interaction Model",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#hypothesis-test",
+    "href": "int-reg.html#hypothesis-test",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Hypothesis Test",
+    "text": "Hypothesis Test\nWhat is this telling us?\n\n\nAnalysis of Variance Table\n\nModel 1: flipper_length_mm ~ bill_length_mm + bill_depth_mm\nModel 2: flipper_length_mm ~ bill_length_mm * bill_depth_mm\n  Res.Df   RSS Df Sum of Sq      F   Pr(&gt;F)    \n1    339 25222                                 \n2    338 21631  1    3590.5 56.104 6.05e-13 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#notes",
+    "href": "int-reg.html#notes",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Notes",
+    "text": "Notes\nMultiple linear regression allows us to have a combination of both categorical and quantitative explanatory variables. We are not limited to have 1 of each!",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#review",
+    "href": "int-reg.html#review",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Review",
+    "text": "Review\n– One-way ANOVA\n– Chi-square test\n– Two-way ANOVA\n– Simple linear regression\n– Multiple linear regression",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
+  },
+  {
+    "objectID": "int-reg.html#exploration",
+    "href": "int-reg.html#exploration",
+    "title": "ST312: Regression Inference (10)",
+    "section": "Exploration",
+    "text": "Exploration\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "Slides",
+      "Day-26"
+    ]
   },
   {
     "objectID": "reviewexamslide.html#exam-day",
@@ -11555,7 +11841,7 @@
     "href": "twowayIII.html#hypotheses-1",
     "title": "ST312: Two-way ANOVA (13)",
     "section": "Hypotheses",
-    "text": "Hypotheses\nWe now want to test to see if the more complicated model is “worth it” / detectable (is there an interaction present)\n\\(H_0: (\\alpha\\beta)_{jk} = 0 \\text{ for all } j \\text{ and } k\\)\n\\(H_a: (\\alpha\\beta)_{ij} \\neq 0 \\text{ for at least one pair of } (j, k)\\)\nwhere i = Adelie, Chinstrap, and Gentoo\nwhere j = Male, Female",
+    "text": "Hypotheses\nWe now want to test to see if the more complicated model is “worth it” / detectable (is there an interaction present)\n\\(H_0: (\\alpha\\beta)_{jk} = 0 \\text{ for all } j \\text{ and } k\\)\n\\(H_a: (\\alpha\\beta)_{jk} \\neq 0 \\text{ for at least one pair of } (j, k)\\)\nwhere i = Adelie, Chinstrap, and Gentoo\nwhere j = Male, Female",
     "crumbs": [
       "Slides",
       "Day-22"
@@ -11632,7 +11918,7 @@
     "href": "twowayIII.html#ssaxb",
     "title": "ST312: Two-way ANOVA (13)",
     "section": "SSaxb",
-    "text": "SSaxb\nThe interaction sum of squares measures how much the cell means deviate from what we would predict if the effects of the two factors were simply additive.\n\\(SS_{AB} = \\sum_{i=1}^{a}\\sum_{j=1}^{b} n_{ij}(\\bar{x}_{ij} - \\bar{x}_{i\\cdot} - \\bar{x}_{\\cdot j} + \\bar{x}_{\\cdot\\cdot})^2\\)\n\n\\(\\bar{x}_{jk}\\) = Mean for the combination of Factor A level \\(j\\) and Factor B level \\(k\\)\n\\(\\bar{x}_{j\\cdot}\\) = Mean for Factor A level \\(j\\)\n\\(\\bar{x}_{\\cdot k}\\) = Mean for Factor B level \\(k\\)\n\\(\\bar{x}_{\\cdot\\cdot}\\) = Grand mean\n\\(n_{jk}\\) = Sample size in cell \\(j,k\\)",
+    "text": "SSaxb\nThe interaction sum of squares measures how much the cell means deviate from what we would predict if the effects of the two factors were simply additive.\n\\(SS_{AB} = \\sum_{j=1}^{a}\\sum_{k=1}^{b} n_{jk}(\\bar{x}_{jk} - \\bar{x}_{j\\cdot} - \\bar{x}_{\\cdot k} + \\bar{x}_{\\cdot\\cdot})^2\\)\n\n\\(\\bar{x}_{jk}\\) = Mean for the combination of Factor A level \\(j\\) and Factor B level \\(k\\)\n\\(\\bar{x}_{j\\cdot}\\) = Mean for Factor A level \\(j\\)\n\\(\\bar{x}_{\\cdot k}\\) = Mean for Factor B level \\(k\\)\n\\(\\bar{x}_{\\cdot\\cdot}\\) = Grand mean\n\\(n_{jk}\\) = Sample size in cell \\(j,k\\)",
     "crumbs": [
       "Slides",
       "Day-22"
@@ -11654,7 +11940,7 @@
     "href": "twowayIII.html#statistic-mse",
     "title": "ST312: Two-way ANOVA (13)",
     "section": "Statistic (MSE)",
-    "text": "Statistic (MSE)\n\\[F_{A \\times B} = \\frac{MS_{A \\times B}}{MS_{Error}}\\]\n\\[\\mathbf{MS_{Error} = \\frac{SS_{Error}}{df_{Error}}}\\]\n\\[\\mathbf{SS_{Error} = \\sum_{i=1}^{a} \\sum_{j=1}^{b} \\sum_{k=1}^{n} (Y_{ijk} - \\bar{Y}_{ij})^2}\\]\n\\[\\mathbf{df_{Error} = ab(n - 1)}\\]",
+    "text": "Statistic (MSE)\n\\[F_{A \\times B} = \\frac{MS_{A \\times B}}{MS_{Error}}\\]\n\\[\\mathbf{MS_{Error} = \\frac{SS_{Error}}{df_{Error}}}\\]\n\\[\\mathbf{SS_{Error} = \\sum_{i=1}^{a} \\sum_{j=1}^{b} \\sum_{k=1}^{n} (Y_{ijk} - \\bar{Y}_{jk})^2}\\]\n\\[\\mathbf{df_{Error} = ab(n - 1)}\\]",
     "crumbs": [
       "Slides",
       "Day-22"
@@ -11720,7 +12006,7 @@
     "href": "twowayIII.html#research-questions",
     "title": "ST312: Two-way ANOVA (13)",
     "section": "Research Questions",
-    "text": "Research Questions\nFor demonstration purposes, we are going to remove the interaction term from the model, and test the main effect!\n– We can test for the significance of main effect A (given B is in the model) &lt;- Let’s do this now\n– We can test for the significance of main effect B (given A is in the model)\nRQ: Is there a relationship between Sex and Flipper Length, give Species is in our model?",
+    "text": "Research Questions\nFor demonstration purposes, we are going to remove the interaction term from the model, and test the main effect!\n– We can test for the significance of main effect A (given B is in the model) &lt;- Let’s do this now\n– We can test for the significance of main effect B (given A is in the model)\nRQ: Is there a relationship between Species and Flipper Length, give Sex is in our model?",
     "crumbs": [
       "Slides",
       "Day-22"
@@ -11753,7 +12039,7 @@
     "href": "twowayIII.html#model-notation",
     "title": "ST312: Two-way ANOVA (13)",
     "section": "Model notation",
-    "text": "Model notation\nAdditive model: \\[\\mathbf{Y_{ijk} = \\mu + \\alpha_i + \\beta_j  + \\epsilon_{ijk}}\\]\nWrite out the null and alternative hypothesis to test to see if Species has a significant impact on flipper length, given Sex is in the model.",
+    "text": "Model notation\nAdditive model: \\[\\mathbf{Y_{ijk} = \\mu + \\alpha_j + \\beta_k  + \\epsilon_{ijk}}\\]\nWrite out the null and alternative hypothesis to test to see if Species has a significant impact on flipper length, given Sex is in the model.",
     "crumbs": [
       "Slides",
       "Day-22"
@@ -11764,7 +12050,7 @@
     "href": "twowayIII.html#hypothesis",
     "title": "ST312: Two-way ANOVA (13)",
     "section": "Hypothesis",
-    "text": "Hypothesis\nHo: \\(\\alpha_i = 0\\), given sex is in the model.\nHa: At least one \\(\\alpha_i \\neq 0\\), given sex is in the model.\nwhere i = Adelie, Chinstrap, Gentoo",
+    "text": "Hypothesis\nHo: \\(\\alpha_j = 0\\), given sex is in the model.\nHa: At least one \\(\\alpha_j \\neq 0\\), given sex is in the model.\nwhere j = Adelie, Chinstrap, Gentoo",
     "crumbs": [
       "Slides",
       "Day-22"
