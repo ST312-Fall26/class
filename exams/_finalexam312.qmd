@@ -1,0 +1,1013 @@
+---
+title: "Final Exam - In class"
+subtitle: "ST312"
+format: 
+  pdf:
+    fig-align: center
+    fig-asp: 0.618
+    margin-bottom: 2cm
+    margin-top: 1cm
+    margin-left: 1.75cm
+    margin-right: 1.75cm
+editor_options: 
+  chunk_output_type: console
+---
+
+\vspace{-1cm}
+
+|                                                          |                                                           |
+|------------------------------------|------------------------------------|
+|                                                          |                                                           |
+| First name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ | Last name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ |
+
+> I hereby state that I have not communicated with or gained information in any way from my classmates during this exam, and that all work is my own.
+
+\vspace{5 mm}
+
+> Signature: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\vspace{2 mm}
+
+**Any potential violation of NC State's policy on academic integrity will be reported to the Office of Student Conduct & Community Standards. All work on this exam must be your own.**
+
+1.  You have 150 minutes to complete the exam.
+2.  You may use scratch paper. You are allowed a calculator. You are allowed to ask content clarification questions to the professor. Any question(s) that give you an advantage to answering a question will not be answered.
+3.  Show your work. Partial credit can not be earned without any work shown.
+4.  Round all answers to 3 digits (ex. 2.34245 = 2.342)
+5.  **Please initial all pages in the bottom right corner**
+6.  You may not earn > 100% on this exam. 
+
+Good luck!
+
+{{< pagebreak >}}
+
+## Pick a Test (20 points)
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(MASS)
+library(splitstackshape)
+```
+
+Identify the method that is the **most appropriate** to use based on the types of variables we are working with. Methods include:
+
+::: {layout-ncol=3}
+
+-- Difference in means t-test
+
+-- Difference in proportions z-test
+
+-- Chi-Square
+
+-- Simple linear regression
+
+-- Multiple linear regression
+
+-- One-way ANOVA
+
+-- Two-way ANOVA
+
+-- No statistical inference needed
+:::
+
+Write your answer in the box provided with one of the methods listed above, exactly as they are written above.
+
+1.  You are interested in coffee consumption on NC State's campus, and want to investigate whether there is a difference in coffee consumption (measured in ounces) between students in different subjects at NC State university. To do this, you asked 30 students each from three different field of study (Math; Economics; Psychology).
+
+\framebox(300,50)
+
+2. A researcher wants to study the effectiveness of a new drug designed to improve alertness, measured as reaction time (seconds). The researcher would recruit participants and randomly assign them to one of the four possible treatment groups created by combining the levels of the two factors: Dosage (High, Low), and Route (Oral, IV).
+
+\framebox(300,50)
+
+3.  A real estate analyst is interested in a home's final sale price ($). They are going to use the variables city center, and backyard to help understand home price. City center is measured as a home's distance to a city center (miles), backyard is measured if the house has a backyard or not. 
+
+
+
+\framebox(300,50)
+
+4.  We surveyed customers of a large company to determine whether their age group (under 20, 20-40, over 40) and their preferred product category (food, apparel, or electronics) are independent, or not.
+
+\framebox(300,50)
+
+5.  Imagine a company that has exactly 1,000 employees, all of whom are divided into two teams: Team Alpha (450 employees) and Team Beta (550 employees). The company records the total number of training hours completed by every single employee for the entire previous fiscal year, and wants to compare if the number of training hours across the two teams are different.
+
+\framebox(300,50)
+
+{{< pagebreak >}}
+
+## Multiple choice (27 points)
+
+1.  Suppose that you conduct an ANOVA test, and find that the F-statistic equaled -6.154. From this, you can determine that...
+
+<!-- -->
+
+(a) You have a test statistic that is really unlikely to be observed under the assumption of the null hypothesis, because it is far away from 0
+
+(b) You made some arithmetic mistake. F-statistics can not be negative
+
+(c) Your sample statistic must be negative
+
+(d) Every value in your data set is negative
+
+\vspace{5 mm}
+
+2.  Suppose that you fit a simple linear regression model, and $\hat{\beta_1}$ is -3.14. From this, you can determine that...
+
+<!-- -->
+
+(a) You made some arithmetic mistake. $\hat{\beta_1}$ can not be negative
+
+(b) That the estimated intercept is negative
+
+(c) That the estimated relationship between x and y is negative
+
+(d) Every value in your data set is negative
+
+\vspace{5 mm}
+
+3.  Select the appropriate summary statistic to summarize the relationship between 2 quantitative variables...
+
+<!-- -->
+
+(a) correlation coefficient
+
+(b) difference in means
+
+(c) difference in proportions
+
+(d) standard error
+
+\vspace{5 mm}
+
+4.  Assuming the Central Limit Theorem assumptions are met, what would you expect the shape of any population distribution to be?
+
+<!-- -->
+
+(a) Normally distributed
+
+(b) Left skewed
+
+(c) Right skewed
+
+(d) Not enough information to answer the question
+
+\vspace{5 mm}
+
+5.  (True or False): In linear regression, the response variable can be either categorical or quantitative.
+
+<!-- -->
+
+(a) True
+
+(b) False
+
+{{< pagebreak >}}
+
+6. (True or False): There are infinitely many F-distributions. 
+
+(a) True 
+
+(b) False
+
+7. The test statistic for testing for the relationship between two quantitative variables in simple linear regression ($\beta_1$) is...
+
+(a) F
+
+(b) t
+
+(c) Z
+
+(d) $\chi^2$
+
+\vspace{5 mm}
+
+7. Below you can see three normal q-q plots. You are asked to determine which plot suggests evidence for *right skew*, *left skew*, and approximately *normally distributed*. Write these phrases below that correspond the graph a, b, and c.
+
+```{r}
+#| echo: false
+# --- R Code Start ---
+
+# 1. Setup the plotting area for 1 row and 3 columns
+par(mfrow = c(1, 3))
+
+# Set seed for reproducibility
+set.seed(42)
+n <- 500 # Sample size
+
+# ----------------------------------------------------
+# 1. Normal Distribution (Ideal)
+data_normal <- rnorm(n)
+qqnorm(data_normal,
+       main = "a",
+       xlab = "Theoretical Quantiles",
+       ylab = "Sample Quantiles")
+qqline(data_normal, col = "red", lwd = 2)
+
+# ----------------------------------------------------
+# 2. Right Skew (More Pronounced)
+# Data: Chi-squared distribution (df=2) exhibits strong positive skew
+data_right_skew <- rchisq(n, df = 2)
+qqnorm(data_right_skew,
+       main = "b",
+       xlab = "Theoretical Quantiles",
+       ylab = "Sample Quantiles")
+qqline(data_right_skew, col = "red", lwd = 2)
+
+# ----------------------------------------------------
+# 3. Left Skew (More Pronounced)
+# Data: Negative Chi-squared exhibits strong negative skew
+data_left_skew <- -rchisq(n, df = 2)
+qqnorm(data_left_skew,
+       main = "c",
+       xlab = "Theoretical Quantiles",
+       ylab = "Sample Quantiles")
+qqline(data_left_skew, col = "red", lwd = 2)
+
+# ----------------------------------------------------
+# Reset the plotting layout to single panel
+par(mfrow = c(1, 1))
+
+# --- R Code End ---
+```
+
+a. 
+
+b.
+
+c. 
+
+\vspace{5 mm}
+
+8. (True or False) The normal q-q plot can also be used to check linearity assumption.
+
+a) True 
+
+b) False
+
+9. Which would be wider... 
+
+a) A 90% confidence interval for the mean value of y, given a value of x
+
+b) A 90% prediction interval for an individual value of y, given a value of x
+
+c) These intervals would be the same width, because the confidence level is the same
+
+
+
+## Question 1 (15 points)
+
+Below I present you two linear models (dashed vs solid line). Compare the two models based on how closely their predicted values align with the observed data. Use an appropriate calculation, that we covered in-class, to determine which model provides a better fit (i.e. which line is the **best** line). Show your work. Make sure to explicitly state which line is the line of best fit (dashed vs solid line).
+
+
+```{r}
+#| echo: false
+#| message: false
+
+# 1. Define the data points suggesting a moderate positive relationship
+data_points <- tibble(
+  X = c(1.0, 2.0, 3.0),
+  Y = c(3.0, 6.0, 5.0)
+)
+
+# 2. Define Parameters for the Two Lines
+# Line 1: Line of Best Fit (LOBF): Y ≈ 1.0*X + 2.667 (Calculated by geom_smooth)
+# Line 2: Custom Suboptimal Fit Line: Y = 0.7*X + 3.267 
+#         (Slope 0.7 is noticeably shallower than 1.0, but still follows the trend)
+
+# 3. Create the ggplot visualization
+p <- ggplot(data_points, aes(x = X, y = Y)) +
+  
+  # --- Add the custom, suboptimal fit line first (Slope 0.7) ---
+  # Color: Blue, Line: Dashed, representing a worse but not terrible fit.
+  geom_abline(intercept = 3.267, 
+              slope = 0.7, 
+              color = "#3b82f6", # Blue for comparison
+              linetype = "dashed", 
+              linewidth = 1.5) +
+  
+  # --- Add the Line of Best Fit (LOBF) (Slope 1.0) ---
+  # Color: Green, Line: Solid, calculated by the 'lm' method
+  geom_smooth(method = "lm", 
+              se = FALSE, # Hide the confidence interval for clarity with two lines
+              color = "#16a34a", # Green for optimal fit
+              linewidth = 1.5) +
+  
+  # Scatter Plot of the three points (on top)
+  geom_point(size = 5, color = "#22c55e") + 
+  
+  # Add labels for the points
+  geom_text(aes(label = paste0("(", X, ", ", Y, ")")), 
+            vjust = -.7, 
+            hjust = 0.5, 
+            color = "#000000", 
+            size = 3.5) +
+  
+  
+  # --- Labels and Titles ---
+  labs(
+    title = "",
+    subtitle = "",
+    x = "Independent Variable (X)",
+    y = "Dependent Variable (Y)"
+  ) +
+  
+  # --- Aesthetics ---
+  scale_x_continuous(limits = c(.5, 3.5), breaks = seq(0, 4, by = 1)) +
+  scale_y_continuous(limits = c(0, 7), breaks = seq(0, 7, by = 1)) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 16, color = "gray20"),
+    axis.title = element_text(size = 12, face = "italic"),
+    panel.grid.minor = element_blank()
+  )
+
+print(p)
+```
+
+| X   | Y   | Solid line (predicted value) | Dashed line (predicted value) |
+|-----|-----|------------------------------|-------------------------------|
+| 1   | 3   | 3.667                        | 3.967                         |
+| 2   | 6   | 4.667                        | 4.667                         |
+| 3   | 5   | 5.667                        | 5.367                         |
+
+
+{{< pagebreak >}}
+
+## Question 2 (16 points)
+
+For the following question, we are going to investigate trees. This data set provides measurements of the height and volume of 23 felled black cherry trees. Height is in feet and volume is in cubic feet.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+trees <- datasets::trees
+
+trees |>
+  filter(Height > 65, Height < 84) |>
+  ggplot(
+    aes(x = Height, y = Volume)
+  ) +
+  geom_point() +
+  geom_smooth(method = "lm" , se = F) +
+  theme_classic()
+```
+
+1.  I am asking you to **label two items on the graph** above:
+
+<!-- -->
+
+a)  Clearly put a triangle around the observation that would produce the smallest residual, in absolute value, on the plot.
+
+b)  Clearly circle the predicted Volume for a tree with a Height of 70 feet.
+
+\vspace{2cm}
+
+2.  Circle the words that describes the strength and direction of the relationship between the Height and Volume of trees.
+
+\vspace{1cm}
+
+**Strength:**
+
+Weak 
+
+Moderate 
+
+Strong
+
+\vspace{1cm}
+
+**Direction:**
+
+Positive 
+
+Negative
+
+\vspace{2cm}
+
+
+
+{{< pagebreak >}}
+
+3.  The following output for the line of best fit can be seen below.
+
+```{r}
+#| echo: false
+
+filt_trees <- trees |>
+  filter(Height > 65, Height < 84)
+
+slr <- lm(Volume ~ Height, data = filt_trees)
+summary(slr)$coefficients
+```
+
+Interpret the intercept in the context of the problem.
+
+\vspace{3cm}
+
+4.  Fill in the blank: Predicting the intercept, where there are no data, is called \_\_\_\_\_\_\_\_\_\_\_
+
+\vspace{1cm}
+
+5.  True or False: If we added an additional explanatory variable, location into the model, the value of the coefficient associated with Height (1.704037) would change
+
+```{=html}
+<!-- -->
+```
+a)  True
+
+b)  False
+
+\vspace{1cm}
+
+
+## Question 3 (30 points)
+
+For this question, we are going to test to see which model is more appropriate when modeling tree volume. Our predictors for each model will be `girth` and `height`. We are going to test the additive model against the interaction model. The population models for each can be seen below: 
+
+$Volume_i = \beta_o + \beta_1*Girth + \beta_2*Height +  \epsilon_i$
+
+$Volume_i = \beta_o + \beta_1*Girth + \beta_2*Height + \beta_3*Girth*Height + \epsilon_i$
+
+\vspace{1cm}
+
+1. Complete each sentence with the term **full** or **reduced**.
+
+The additive model is our __________ model.
+
+
+The interaction model is our _____________ model.
+
+
+2. Based on the context of the problem, select the appropriate null hypothesis below: 
+
+a) Ho: $\beta_3 = 0$
+
+b) Ho: $\beta_2 = 0$
+
+c) Ho: $\beta_1 = 0$
+
+d) Ho: $\beta_2 = \beta_3 = 0$
+
+e) Ho: $\epsilon_i = 0$
+
+\vspace{1cm}
+
+3. What are the assumptions that need to be checked in order to conduct this test? **Select all that apply**. 
+
+a)  Normality
+
+b)  Expected counts \> 5
+
+c)  Independence
+
+d)  Success \> 5
+
+e)  Failures \> 5
+
+f)  Constant variance
+
+g)  Linearity
+
+h)  The models are nested 
+
+\vspace{1cm}
+
+4. True or False: The assumptions selected above need to be checked for both the full and reduced model?
+
+a) True
+
+b) False
+
+\vspace{1cm}
+
+5. Below is a residual vs fitted plot. Please describe: 
+
+-- What assumption can be checked using this plot. If there are multiple assumptions, state that. Note: I am not asking you to actually check the assumption(s), just list them. 
+
+-- In 1 sentence, describe what a **Fitted value** actually is. 
+
+
+```{r}
+#| echo: false
+#| warning: false
+#| fig-width: 4
+#| fig-height: 2.5
+
+filt_trees <- trees %>%
+  filter(Height > 65 & Height < 84)
+
+# 2. Run a Linear Regression Model on the filtered data
+# We model Volume as a function of Girth (standard for trees dataset)
+model <- lm(Volume ~ Girth + Height, data = filt_trees)
+
+# 3. Extract the Residuals and Fitted (Predicted) values
+# We create a new tibble for plotting, adding the model components
+plot_data <- tibble(
+  Fitted = fitted(model),
+  Residuals = residuals(model)
+)
+
+# 4. Create the Residuals vs. Fitted Plot
+p <- ggplot(plot_data, aes(x = Fitted, y = Residuals)) +
+  
+  # Add points
+  geom_point(color = "#1d4ed8", size = 3, alpha = 0.8) +
+  
+  # Add the horizontal zero line (This is the expected mean of residuals)
+  geom_hline(yintercept = 0, linetype = "dashed", color = "#dc2626", linewidth = 1) +
+  
+  # Optional: Add a smooth line to detect non-linear patterns
+  # If this line is flat and near zero, the linearity assumption is met.
+  # geom_smooth(se = FALSE, color = "#047857", linewidth = 1) +
+  
+  # --- Labels and Titles ---
+  labs(
+    title = "Residuals vs. Fitted Plot",
+    subtitle = "",
+    x = "Fitted value",
+    y = ""
+  ) +
+  
+  # --- Aesthetics ---
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    axis.title = element_text(size = 12),
+    panel.grid.minor = element_blank()
+  )
+
+print(p)
+```
+
+
+Assumption(s): 
+
+\vspace{1cm}
+
+Fitted value:  
+
+\vspace{2cm}
+
+
+
+
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+library(tidymodels)
+filt_trees <- trees |>
+  filter(Height > 65, Height < 84)
+
+intw <- lm(Volume ~ Height*Girth, data = filt_trees)
+addw <- lm(Volume ~ Height, data = filt_trees)
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+filt_trees <- trees %>%
+  filter(Height > 65 & Height < 84)
+
+# 2. Run the Linear Regression Model (re-running for script independence)
+model <- lm(Volume ~ Girth + Height, data = filt_trees)
+
+# 3. Extract the Residuals and store in a data frame
+plot_data <- data.frame(
+  Residuals = residuals(model)
+)
+
+# 4. Create the Normal Q-Q Plot
+p <- ggplot(plot_data, aes(sample = Residuals)) +
+  
+  # Add the points (sample quantiles)
+  stat_qq(color = "#0369a1", size = 3, alpha = 0.8) +
+  
+  # Add the reference line (theoretical quantiles)
+  stat_qq_line(linetype = "dashed", color = "#b91c1c", linewidth = 1) +
+  
+  # --- Labels and Titles ---
+  labs(
+    title = "Normal Q-Q Plot of Model Residuals",
+    subtitle = "Checking for Residual Normality (Volume ~ Girth on filtered data)",
+    x = "Theoretical Quantiles (Standard Normal)",
+    y = "Sample Quantiles (Model Residuals)"
+  ) +
+  
+  # --- Aesthetics ---
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    axis.title = element_text(size = 12),
+    panel.grid.minor = element_blank()
+  )
+
+print(p)
+```
+
+
+6. Here is the associated output for your hypothesis test.
+
+```{r}
+#| echo: false 
+#| message: false
+anova(addw, intw)
+```
+
+The associated statistic for this test would be...
+
+a) F 
+
+b) t
+
+c) Z
+
+d) $\chi^2$
+
+
+7. The `3535.1` is the difference in sums of squares between your two models (3675.11 - 140.02). The mean square error (MSE; not shown in the table) is the estimate of the unexplained variance in your data after accounting for all the predictors of your full model. Use the relationship between the sums of squares, mean squares, and your statistic to calculate the MSE. 
+
+
+\vspace{2cm}
+
+
+8. Below is the distribution associated with the test above. On the graph, clearly show (by drawing) how the p-value was calculated. That is,show me where the p-value is calculated, and label the appropriate degrees of freedom for the F-distribution in the title of the plot. Your answer does not need a written explanation. You will be assessed based on your visualization.
+
+```{r}
+#| echo: false
+# Define x-axis sequence from 0 to 400
+x <- seq(0, 400, length.out = 2000)
+
+# Calculate the F-distribution density (df1 = 2, df2 = 21)
+y <- df(x, df1 = 2, df2 = 21)
+
+# Plot without default x-axis
+plot(x, y, 
+     type = "l", 
+     lwd = 2, 
+     col = "steelblue",
+     xaxt = "n",
+     xlab = "", 
+     ylab = "", 
+     main = "F-Distribution (df1 = _____, df2 = _____)")
+
+# Add custom x-axis from 0 to 400 by 25s
+axis(1, at = seq(0, 400, by = 25))
+```
+
+
+{{< pagebreak >}}
+
+## Question 4 (16 points)
+
+We are going to investigate textile manufacturing! We are interested in the number of warp breaks per loom during weaving. Across 54 looms (9 looms per combination), each loom used one of three levels of tension (Low, Medium, and High, coded as L, M, and H) and one of two types of wool (Wool A or Wool B). A summary table can be seen below. 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+warpbreaks |>
+  group_by(wool, tension) |>
+  summarize(`mean breaks` = mean(breaks),
+            `sd breaks` = sd(breaks))
+```
+
+**We want to know if the relationship between tension and the number of breaks depends on the type of wool**. 
+
+1. The summary output for your two-way anova model can be seen below. 
+
+```{r}
+#| echo: false
+warpbreaks <- warpbreaks |>
+  mutate(tension = factor(tension),
+         wool = factor(wool))
+
+m44 <- lm(breaks ~ wool*tension, data = warpbreaks)
+
+c <- tidy(m44)
+
+c[,1:3]
+```
+
+Write out your entire estimated model below. If it's appropriate to use indicator functions, please include those. 
+
+\vspace{4cm}
+
+
+2. Use your estimated model from 2/the summary output to estimate the mean number of breaks for a loom using Wool B at Low (L) tension. 
+
+\newpage
+
+3. The results from your Anova test can be seen below.
+
+```{r}
+#| echo: false
+m4 <- lm(breaks ~ wool*tension, data = warpbreaks)
+anova(m4) 
+```
+
+Show how the **df** for wool:tension were calculated. 
+
+\vspace{2cm}
+
+4. Look back at the summary table of sample means from the interaction model. In addition, the estimated sample means for the six combinations of wool type and tension level for the **additive model** can be seen below. 
+
+Which tension level/wool type combination contributes most to the $F$-statistic for the wool:tension interaction? Explain your reasoning in 1–2 sentences using the sample means from both summary tables.
+
+```{r}
+#| echo: false
+m5 <- lm(breaks ~ wool + tension, data = warpbreaks)
+
+grid <- expand.grid(wool = levels(warpbreaks$wool),
+                    tension = levels(warpbreaks$tension))
+grid$estimated_mean <- predict(m5, newdata = grid)
+grid
+```
+
+\vspace{3.5cm}
+
+5. Based on the p-value, select the appropriate decision and conclusion for your research question: 
+
+a) Because our p-value is small, we reject the null hypothesis and have strong evidence to conclude that the effect of wool type on the number of breaks depends on the tension level. 
+
+b) Because our p-value is small, we fail to reject the null hypothesis and have weak evidence to conclude that the effect of wool type on the number of breaks depends on the tension level. 
+
+c) Because our p-value is small, we fail to reject the null hypothesis and have strong evidence to conclude that the effect of wool type on the number of breaks depends on the tension level. 
+
+d) Because our p-value is large, we reject the null hypothesis and have strong evidence to conclude that the effect of wool type on the number of breaks depends on the tension level.
+
+\newpage
+
+# Question 5 (10 points)
+
+Suppose you are interested in the effectiveness of insect sprays, so you conduct an experiment! You are interested in comparing how effective six insect sprays (labeled: A, B, C, D, E, F) are at killing insects. You spray each of the six insect sprays on 12 different plots of insects, for a total of 72 observations. You may assume $\alpha$ = 0.05 for this study.
+
+Your data key can be seen below:
+
+| variable name | description                         |
+|---------------|-------------------------------------|
+| count         | numeric: number of insects killed   |
+| spray         | factor with levels A, B, C, D, E, F |
+
+The output for the one-way ANOVA test can be seen below. 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+model1 <- aov(count ~ spray, data = InsectSprays)
+
+summary(model1)
+```
+
+1. True or False: Based on your output, we are justified to use Tukey's HSD to help identify significant pairwise differences among the pairs of means?
+
+a)  True
+
+b)  False
+
+\vspace{1cm}
+
+2. What is the primary reason for using Tukey's Honestly Significant Difference (HSD) test? 
+
+a) Tukey's HSD is designed to test complex non-pairwise comparisons, such as comparing the average of groups 1 and 2 against group 3
+
+b) It controls the family-wise error rate, ensuring the probability of making at least one Type I error across all pairwise comparisons remains at the designated $\alpha$ level.
+
+c) Tukey's HSD uses the individual sample variances for each comparison, whereas $t$-tests must use the pooled variance estimate from the ANOVA.
+
+
+{{< pagebreak >}}
+
+
+3. Regardless to your answer in 1, you can see the results of Tukey's HSD below. This includes the estimated difference of means, and their associated 95% confidence intervals. Put a * next to each **Comparison** that are delectably different at the $\alpha$ = 0.05 level. 
+
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(dplyr)
+library(knitr)
+library(kableExtra)
+library(broom) # Required for the tidy() function
+library(datasets) # Contains InsectSprays
+
+model1 <- aov(count ~ spray, data = InsectSprays)
+
+# 2. Perform TukeyHSD test and tidy the output
+t <- broom::tidy(TukeyHSD(model1))
+
+# 3. Use the CORRECT column names generated by broom::tidy()
+# The column names are: comparison, estimate, conf.low, conf.high
+result_table <- t %>%
+  dplyr::select(contrast, estimate, conf.low, conf.high) 
+
+# 4. Render the result using kbl
+result_table %>%
+  # Round all numeric columns to 3 decimal places for readability
+  mutate(across(where(is.numeric), ~ round(., 3))) %>%
+  kbl(
+    caption = "Tukey's HSD Pairwise Comparison Results (Simplified)",
+    align = 'c',
+    # Map the actual column names (estimate, conf.low, conf.high) 
+    # to the desired display names (Difference, 95% CI Lower, 95% CI Upper)
+    col.names = c("Comparison", "Difference in Means", "95% CI Lower Bound", "95% CI Upper Bound"),
+    booktabs = TRUE
+  ) %>%
+  kable_styling(latex_options = "hold_position", full_width = FALSE)
+```
+
+## Question 6 (15 points)
+
+We are very familiar with the penguins data set this semester. As a reminder, there are three different types of species: Adelie, Chinstrap, and Gentoo.
+
+Use the empty graphs to draw out the appropriate scenarios. Make these scenarios as **obvious** as possible. If you drawing is not obvious, you will receive partial/no-credit. Do not draw individual data points. I am not grading you on correct values, I am grading you on your ability to demonstrate your understanding of the following scenarios.
+
+1. Draw hypothetical regression lines (one for each penguin species) that illustrate an interaction between bill length and species when predicting flipper length. 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 4
+#| fig-height: 2.5
+penguins |>
+  ggplot(
+    aes(bill_length_mm, y = flipper_length_mm, color = species)
+  ) +
+  geom_point(alpha = 0) +
+  guides(
+    color = guide_legend(
+      override.aes = list(alpha = 1)
+    )
+  ) + 
+  labs(x = "Bill Length (mm)", 
+       y = "Flipper Length (mm)")
+```
+
+2. Draw hypothetical regression lines (one for each penguin species) illustrating an additive relationship between bill length and flipper length. Assume that both bill length and species have a significant effect on flipper length. Do not draw individual data points.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 4
+#| fig-height: 2.5
+penguins |>
+  ggplot(
+    aes(bill_length_mm, y = flipper_length_mm, color = species)
+  ) +
+  geom_point(alpha = 0) +
+  guides(
+    color = guide_legend(
+      override.aes = list(alpha = 1)
+    )
+  ) + 
+  labs(x = "Bill Length (mm)", 
+       y = "Flipper Length (mm)")
+```
+
+3. Draw hypothetical side-by-side boxplots illustrating no statistically significant differences in flipper length across the three penguin species.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 4
+#| fig-height: 2.5
+penguins |>
+  ggplot(
+    aes(species, y = flipper_length_mm)
+  ) +
+  geom_point(alpha = 0) +
+  guides(
+    color = guide_legend(
+      override.aes = list(alpha = 1)
+    )
+  ) + 
+  labs(x = "Species", 
+       y = "Flipper Length (mm)")
+```
+
+\newpage
+
+## Question 7 (10-points)
+
+A school surveys students to see whether favorite sport (basketball, soccer, or football) is associated with their grade level (freshman, sophomore, or junior). The school randomly sampled 450 students, with 150 students from each grade level (freshman, sophomore, and junior). Each student selected their favorite sport from the three options.
+
+**Observed Counts**
+
+| Sport | Freshman | Sophomore | Junior |
+|:---|---:|---:|---:|
+| Basketball | 51 | 49 | 50 |
+| Soccer | 49 | 51 | 50 |
+| Football | 50 | 50 | 50 |
+
+
+**Expected Counts** 
+
+| Sport | Freshman | Sophomore | Junior |
+|:---|---:|---:|---:|
+| Basketball | 50 | 50 | 50 |
+| Soccer | 50 | 50 | 50 |
+| Football | 50 | 50 | 50 |
+
+Use this information to answer the following questions. 
+
+1. In one sentence, define the following: 
+
+Observed Count - 
+
+\vspace{1cm}
+
+Expected Count - 
+
+\vspace{1cm}
+
+2. Using the tables above, would you expected the p-value for this chi-square test to be large or small? Justify your answer. 
+
+\newpage
+
+#### Formula Sheet
+
+$df = n - 1$ - single mean t-test 
+
+$df = \min(n_1 - 1, n_2 - 1)$ - difference in mean t-test
+
+---
+
+**Chi-Square & One-Way ANOVA**
+
+$\chi^2 = \sum \frac{(O - E)^2}{E}$
+
+$E_{ij} = \frac{(\text{row total}_i)(\text{column total}_j)}{\text{grand total}}$
+
+$E_i = n p_i$ *(where $n$ is the total sample size and $p_i$ is the hypothesized probability in category $i$)*
+
+$df = (r-1) \cdot (c-1)$ 
+
+$df = k - 1$
+
+$F = \frac{MS_{\text{between}}}{MS_{\text{within}}} = \frac{SS_{\text{between}}/(k-1)}{SS_{\text{within}}/(N-k)}$
+
+$\text{SS}_{\text{Between}} = \sum_{i=1}^{k} n_i (\bar{X}_i - \bar{X}_{\text{grand}})^2$
+
+$\text{SS}_{\text{Within}} = \sum_{i=1}^{n_i} \sum_{j=1}^{j} (X_{ij} - \bar{X}_j)^2$
+
+$df_{\text{numerator}} = k-1$
+
+$df_{\text{denominator}} = N-k$
+
+All pairwise comparisons: $\frac{k(k-1)}{2}$
+
+---
+
+**Two-Way ANOVA**
+
+$F_A = \frac{MS_A}{MSE}$, $\quad F_B = \frac{MS_B}{MSE}$, $\quad F_{A \times B} = \frac{MS_{A \times B}}{MSE}$
+
+$MS_{\text{effect}} = \frac{SS_{\text{effect}}}{df_{\text{effect}}}$ *(where effect is $A$, $B$, or $A \times B$)*, $\quad MSE = \frac{SSE}{df_{\text{Error}}}$
+
+$df_A = a - 1$, $\quad df_B = b - 1$, $\quad df_{A \times B} = (a-1)(b-1)$, $\quad df_{\text{Total}} = N - 1$
+
+$df_{\text{Error (interaction)}} = N - ab$, $\quad df_{\text{Error (additive)}} = N - a - b + 1$
+
+---
+
+**Simple & Multiple Linear Regression**
+
+Residual sum of squares ($SSE$): $SSE = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2 = \sum_{i=1}^{N} e_i^2$
+
+Simple linear regression model: $\hat{y} = b_0 + b_1 x$
+
+Multiple linear regression (additive): $\hat{y} = b_0 + b_1 x_1 + b_2 x_2$
+
+Multiple linear regression (interaction): $\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + b_3 x_1 x_2$
+
+$t = \frac{b_i - 0}{SE(b_i)}$
+
+$F$-test: $F = \frac{(SSE_{\text{reduced}} - SSE_{\text{full}}) / (df_{\text{reduced}} - df_{\text{full}})}{MSE_{\text{full}}}$
+
+Confidence interval for mean response: $\hat{y} \pm t^* \cdot SE(\hat{y})$
+
+Confidence interval for slope ($\beta_1$): $b_1 \pm t^* \cdot SE(b_1)$
+
+Prediction interval for individual response: $\hat{y} \pm t^* \cdot SE(\text{prediction})$
+
+$df_{\text{SLR}} = N - 2$ - t-test
+
+$df_{\text{MLR residual}} = N - p - 1$ *(where $p$ is the number of coefficients in the model, excluding the intercept)* -  t-test
+
+![](images/ci-level-pick.png){fig-align="center"}

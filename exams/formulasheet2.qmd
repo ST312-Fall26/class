@@ -4,17 +4,17 @@ format: pdf
 editor: visual
 ---
 
-#### Formula sheet 
+#### Formula sheet
 
 $df$ = n - 1
 
 $df$ = $min(n_1 - 1, n_2 - 1)$
 
-$df$ = (r-1) * (c-1)
+$df$ = (r-1) \* (c-1)
 
-$df$ = k-1 
+$df$ = k-1
 
-$df_{\text{numerator}}$ = k-1 
+$df_{\text{numerator}}$ = k-1
 
 $df_{\text{denominator}}$ = N-k
 

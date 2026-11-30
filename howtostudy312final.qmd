@@ -1,0 +1,160 @@
+---
+title: "ST312: How to study guide (Final Exam)"
+format: pdf
+---
+
+#### Question Type
+
+The exam will contain the following types of questions: 
+
+-- Multiple choice 
+
+-- TRUE/FALSE 
+
+-- Free response 
+
+-- Identifying scenarios 
+
+The Final Exam is worth 30% of your total grade. Below is a list of high level topics that have been covered so far since unit-2, that would good for you to consider/review prior to the exam. Note: This list is not mean to be exhaustive and serves to act as a big picture guide on how to study for the exam. As a reminder, this is only a 150-minute exam, and I can not test you on everything we've done throughout the entire semester.
+
+#### Identifying scenarios 
+
+**Example:** A candy company wants to understand how different production factors affect the sugar content (in grams) of its jelly beans. A quality control researcher randomly samples 100 batches of jelly beans and records the sugar content per serving, the amount of corn syrup used in the recipe (in grams), and the cooking temperature (in degrees Fahrenheit). The researcher wants to test whether cooking temperature has a significant effect on sugar content after accounting for the amount of corn syrup used.
+
+To start answering this question, we can first ask ourselves how many variables we are working with and what types they are. In this case, we can identify there are three quantitative variables: one response variable (sugar content) and two explanatory/predictor variables (amount of corn syrup and cooking temperature). Because the response variable is quantitative (it makes sense to take a mean/median of sugar content in grams), this immediately eliminates chi-square tests, single-proportion, and difference-in-proportions tests. 
+
+Next, we look at our explanatory variables. Because we have two quantitative predictors rather than categorical groups, this eliminates single-mean, difference-in-means, one-way ANOVA, and two-way ANOVA. Furthermore, because we have *two* predictors instead of just one, this rules out simple linear regression. We are only left with one scenario we have covered in class: **multiple linear regression**. 
+
+Multiple linear regression models the linear relationship between a quantitative response variable and two or more predictors. First, we assign our variables from the prompt:
+
+- **Response variable ($y$):** sugar content per serving
+- **Predictor 1 ($x_1$):** amount of corn syrup used
+- **Predictor 2 ($x_2$):** cooking temperature
+
+Because the researcher is testing an **additive effect** (meaning there is no interaction term in the model, so the effect of cooking temperature on sugar content does not depend on the amount of corn syrup), we write the population model as:
+
+$$
+y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \epsilon
+$$
+
+where $\beta_1$ represents the slope for corn syrup ($x_1$) and $\beta_2$ represents the slope for cooking temperature ($x_2$). Since we are testing whether cooking temperature has an effect on sugar content while holding corn syrup constant, we focus on $\beta_2$. With this, we know how to write out the null and alternative hypotheses:
+
+- $H_0: \beta_2 = 0$ (Cooking temperature has no linear effect on sugar content, after accounting for the amount of corn syrup used.)
+- $H_a: \beta_2 \neq 0$ (Cooking temperature has a significant linear effect on sugar content, after accounting for the amount of corn syrup used.)
+
+#### Reading Output 
+
+I have created an **Annotated Output** document for you, posted on Moodle. This is to help you feel as confident as possible with some of the R-output we have discussed/used in class for statistical inference. Please review this document + review the R-output from the slides. This is the interaction model output for flipper length ~ bill length and species.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(tidymodels)
+library(palmerpenguins)
+
+m1 <- lm(flipper_length_mm ~ bill_length_mm * species, data = penguins)
+
+tidy(m1)
+```
+
+-- Do you understand what the **estimate** column is showing us? 
+
+-- Can you pick out the important information for our hypothesis test/confidence interval? 
+
+-- Can you write out estimated models from the output? Can you interpret estimates?
+
+-- Do you understand the concept of a baseline group? Can you interpret the value 159?
+
+What if I wanted to test to see if there was an interaction?
+
+```{r}
+#| echo: false
+
+m2 <- lm(flipper_length_mm ~ bill_length_mm + species, data = penguins)
+
+anova(m2, m1)
+```
+
+-- Can you use this information to come to a correct conclusion on your hypothesis test? 
+
+-- Do you know where these numbers come from? Can you explain what they mean?
+
+-- Can you draw/explain how the p-value was calculated? 
+
+## Statistical Inference 
+
+We have covered two overarching tools in unit-3... 
+
+#### Two-way ANOVA
+
+-- Do I know when we use Two-way ANOVA techniques? 
+
+-- Do I know how this is different than difference in means/One-way ANOVA?
+
+-- Am I comfortable with the null/alternative hypotheses? Do I understand the difference between testing for an interaction effect, and an additive effect?
+
+-- Do I know the assumptions and how to check them?
+
+-- Do I know what type of statistic is used for this hypothesis test? What about the distribution? Degrees of freedom?
+
+-- Do I know / am I comfortable with the relationship between values on an ANOVA table. For example, the mean square is the sums of squares divided by the degrees of freedom. Do I know what these values mean?
+
+#### Regression 
+
+-- Do I know how regression lines are selected? Am I comfortable with the concept of residual sums of squares, and how this is used to pick the **BEST** line?
+
+-- Do I know when regression techniques are appropriate? 
+
+-- Do I know how regression is different than One/Two-way ANOVA, etc.
+
+-- Am I comfortable with the null/alternative hypotheses? Do I understand the difference between testing for an interaction effect, and an additive effect?
+
+-- Do I know the assumptions and how to check them?
+
+-- Do I know what type of statistic is used for this hypothesis test? What about the distribution? Degrees of freedom?
+
+-- Do I understand that regression coefficients are dependent/estimated based on all other information in the model? That is, when I add another variable, the estimated relationship between one variable and the response is expected to change. 
+
+#### Other inference tools 
+
+As a reminder, this test is cumulative. Please go back and review both the previous *How to study guides* and test questions on chi-square / one-way anova. I am going to ask you questions about family wise error rate on the final exam is some fashion. 
+
+#### Study strategies 
+
+**Ask yourself if you REALLY understand each square in the Statistical Methods Table**. I suggest asking "why" in each square. This will help test your foundational understanding of the material.
+
+It’s one thing to follow along in-class, but I highly suggest you take the time to go back and
+re-read the notes you have put together. Sometimes, it’s difficult to internalize the content
+the first time seeing the content. To help cement the foundation, please go back and re-read +
+apply your understandings.
+
+Simulate the situation! I do not post a formal practice exam because I have seen too many
+students memorize the practice exam and perform poorly on the actual exam. However, you
+have an abundance of practice problems that you can do in a self-timed setting between our
+slides, homeworks, and practice problems from the book. Print out your formula sheet, and
+apply your understanding (using pencil + paper) when studying for the midterm.
+Practice setting up problems! My suggestion here is to write out what you know from the
+problem, and use this information in combination with what you are trying to solve in order to
+pick a correct path.
+
+Bring a highlighter. Pick out important information from the paragraph that will help you
+answer the question.
+
+Create your own scenarios. It's one thing to do problems, but it shows a mastery if you can come up with your own. What does a Two-way ANOVA problem look like? Can you write one? Try it! Then, try and answer it. 
+
+**Talk about loud**. No, you can not do this during the exam, but talking out loud while studying helps us master the jargon. Once we master the jargon, the building blocks start to get put into place.
+
+Besides the previous assessment questions, slides, and book questions, some students have also found success using AI to come up with additional practice problems. I think that this can be an effective use of AI. However, AI is typically sloppy/not as strict with the language of statistics as we are in ST312. This is because the AI models are used are trained on a very large amount of data, with varying degree of detail. Please be careful is checking your practice work with AI (ex. it may not tell you you are missing terms like "population". )
+
+As always, please ask questions before the final! 
+
+It's been a pleasure working with you this semester, and I look forward to seeing all of you finish strong. 
+
+
+
+
+
+

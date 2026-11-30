@@ -95,6 +95,8 @@ website:
             text: "Day-25"
           - href: int-reg.qmd
             text: "Day-26"
+          - href: final_review_slides.qmd
+            text: "Final Review"
 format:
   html:
     theme: cosmo

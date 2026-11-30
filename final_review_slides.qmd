@@ -1,0 +1,613 @@
+---
+title: "ST312: Final Exam Review"
+date: "December 1, 2026"
+execute:
+  echo: false
+  message: false
+  warning: false
+format: 
+  revealjs:
+    theme: [dark, slides.scss]
+filters: 
+- webr
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+## Checklist{.smaller}
+
+```{r}
+#| echo: false
+
+library(tidyverse)
+library(palmerpenguins)
+```
+
+-- Homework-4 key is posted
+    
+-- Don't forget about the Statistics Experience (12-1)
+
+-- Final Exam 
+
+    > December 3rd 3:30pm in our classroom
+    > Cumulative with a focus on unit-III
+    
+-- Optional Homework-4 coming 
+
+    > + 3 EC on the Final 
+    > Help you study for regression 
+    > key will be posted
+    
+-- Please do the course evaluation if you haven't!
+
+-- Keep those questions coming!
+
+## All things final exam 
+
+Many resources were posted for you over the weekend via Moodle. Let's take a look! 
+
+Do you have any questions about the Final Exam? 
+
+## Review
+
+Note: We will not get through all of these slides. Please use the problems in these slides as additional practice if you would like! 
+
+## Context 
+
+An experiment was conducted to measure and compare the effectiveness of various feed supplements on the growth rate of chickens. Newly hatched chicks were randomly allocated into six groups, and each group was given a different feed supplement. Their weights in grams after six weeks are given along with feed types.
+
+I'm interested in comparing chickens mean weight across the different fee
+
+
+Anonymous (1948) Biometrika, 35, 214.
+
+## Context 
+
+```{r}
+chickwts |>
+  group_by(feed) |>
+  summarize(mean_weight = mean(weight))
+```
+
+$Ho$: 
+
+$Ha$: 
+
+## Assumptions 
+
+What are they?
+
+How do we check them?
+
+## Assumptions 
+
+-- Independence - how we take our sample
+
+-- Equal Variance - Residual vs Fitted Plot
+
+-- Normality of residuals - Normal QQ Plot
+
+## Assumptions 
+
+```{r}
+#| echo: false
+
+m1 <- lm(weight ~ feed, data = chickwts)
+
+plot(m1, which = 1)
+```
+
+## Assumptions 
+
+```{r}
+#| echo: false
+plot(m1, which = 2)
+```
+
+
+## Type of Test 
+
+-- What type of test are we doing?
+
+-- What's our statistic? What distribution does it follow? 
+
+-- How is our statistic calculated? 
+
+## The plot 
+
+```{r}
+#| echo: false
+data(chickwts)
+
+boxplot(weight ~ feed, 
+        data = chickwts,
+        main = "Chick Weight by Feed Type",
+        xlab = "Feed Type",
+        ylab = "Weight (grams)")
+
+abline(h = mean(chickwts$weight), 
+       col = "red", 
+       lwd = 2, 
+       lty = 2)
+```
+
+$$
+F = \frac{MS_{\text{Between}}}{MS_{\text{Within}}}
+= \frac{SS_{\text{Between}}/df_{\text{Between}}}{SS_{\text{Within}}/df_{\text{Within}}}
+$$
+$df_{\text{Between}} = k - 1$ (also known as numerator df)
+
+$df_{\text{Between}} = N - k$ (also known as denominator df)
+
+## Output 
+
+```{r}
+#| echo: false
+
+m1 <- lm(weight ~ feed, data = chickwts)
+anova(m1)
+```
+
+What is our output telling us? 
+
+## Going further
+
+Which ones are different? 
+
+What does this process look like? 
+
+## Pairwise comparisons 
+
+ A bunch of difference in means... 
+ 
+ ... with a twist! 
+ 
+ When we do a bunch of tests, we inflate our family-wise error rate ($\alpha$)! 
+ 
+ We account for this use Tukey's HSD or Bonferroni! Because we are searching across all comparisons, we will use Tukey's HSD. 
+ 
+ ## Tukey's HSD{.smaller}
+ 
+ How did Tukey's account for our inflated $alpha$? How can we read this output? 
+ 
+```{r}
+#| echo: false
+
+model <- aov(weight ~ feed, data = chickwts)
+
+TukeyHSD(model)
+```
+ 
+# Questions
+
+## Context{.smaller} 
+
+Another chicken researcher repeated the study, but wants to investigate whether the relationship between feed type and chick weight differs depending on the region where the chicks were born.
+
+The researcher collects data on chick weight, feed type, and birth region (North, South, or West).
+
+```{r}
+#| echo: false
+set.seed(123)
+
+chickwts$birth_region <- sample(
+  c("North", "South", "West"),
+  size = nrow(chickwts),
+  replace = TRUE
+)
+
+chickwts |>
+  group_by(feed, birth_region) |>
+  summarize(mean_weight = mean(weight))
+```
+
+## Hypothesis Test
+
+$Ho:$ 
+
+$Ha:$
+
+## Hypothesis Test 
+
+$Ho:$ The relationship between Feed type and mean chick weight changes based on their birth region, at the population level.
+
+$Ha:$ The relationship between Feed type and mean chick weight does not change based on their birth region, at the population level. 
+
+## The plot 
+
+```{r}
+#| echo: false
+library(tidyverse)
+
+chickwts |> 
+  group_by(feed, birth_region) |> 
+  summarize(mean_weight = mean(weight), .groups = "drop") |> 
+  ggplot(aes(x = feed, y = mean_weight, 
+             color = birth_region, 
+             group = birth_region)) +
+  geom_point(size = 3) +
+  geom_line(linewidth = 1) +
+  labs(
+    title = "Mean Chick Weight by Feed Type and Birth Region",
+    x = "Feed Type",
+    y = "Mean Chick Weight (grams)",
+    color = "Birth Region"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 0.5)
+  )
+```
+
+## Additive Plot{.smaller} 
+
+For the additive model, the lines will be parallel because the model assumes that the effect of feed type is the same across all birth regions. Under this assumption, software chooses the coefficients that minimize the total squared difference between the observed chick weights and the predicted weights.
+ 
+```{r}
+#| echo: false
+library(tidyverse)
+
+# Fit additive model
+model_add <- aov(weight ~ feed + birth_region, data = chickwts)
+
+# Generate predicted means for each combination
+pred_data <- expand_grid(
+  feed = unique(chickwts$feed),
+  birth_region = unique(chickwts$birth_region)
+) |> 
+  mutate(
+    mean_weight = predict(model_add, newdata = pick(everything()))
+  )
+
+# Plot estimated means
+ggplot(pred_data, 
+       aes(x = feed, y = mean_weight, 
+           color = birth_region, 
+           group = birth_region)) +
+  geom_point(size = 3) +
+  geom_line(linewidth = 1) +
+  labs(
+    title = "Additive Model: Estimated Mean Chick Weight",
+    x = "Feed Type",
+    y = "Estimated Mean Weight (grams)",
+    color = "Birth Region"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(angle = 90, vjust = 0.5, hjust = 0.5)
+  )
+```
+
+## Assumptions 
+
+-- Independence 
+
+-- Equal Variance 
+
+-- Normality of Residuals 
+
+## The hypothesis test{.smaller}
+
+$$
+F = \frac{MS_{\text{Interaction}}}{MS_{\text{Error}}}
+= \frac{SS_{\text{Interaction}}/df_{\text{Interaction}}}{SS_{\text{Error}}/df_{\text{Error}}}
+$$
+
+The interaction model allows the predicted means for each factor combination to differ from what the additive model predicts. The SS interaction quantifies the total squared difference between those predictions.
+
+## Output 
+
+```{r}
+m2 <- lm(weight ~ feed*birth_region, data = chickwts)
+m3 <- lm(weight ~ feed + birth_region, data = chickwts)
+
+anova(m3, m2)
+```
+
+What is this telling us? 
+
+# Questions 
+
+## Additive effect
+
+There was no interaction present between feed type, birth region, and mean weight of chickens. Maybe there is something interesting going on with the main effects?
+
+1. Feed Type (Main Effect): Is there evidence that mean chick weight differs across the six feed types, after accounting for Birth Region?
+
+2. Birth Region (Main Effect): Is there evidence that mean chick weight differs across the three birth regions (North, South, and West), after acconting for Feed Type?
+
+## What are we looking for 
+
+```{r}
+#| echo: false
+library(tidyverse)
+
+# Fit additive model
+model_add <- aov(weight ~ feed + birth_region, data = chickwts)
+
+# Generate predicted means for each combination
+pred_data <- expand_grid(
+  feed = unique(chickwts$feed),
+  birth_region = unique(chickwts$birth_region)
+) |> 
+  mutate(
+    mean_weight = predict(model_add, newdata = pick(everything()))
+  )
+
+# Plot estimated means
+ggplot(pred_data, 
+       aes(x = feed, y = mean_weight, 
+           color = birth_region, 
+           group = birth_region)) +
+  geom_point(size = 3) +
+  geom_line(linewidth = 1) +
+  labs(
+    title = "Additive Model: Estimated Mean Chick Weight",
+    x = "Feed Type",
+    y = "Estimated Mean Weight (grams)",
+    color = "Birth Region"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(angle = 90, vjust = 0.5, hjust = 0.5)
+  )
+```
+
+## Output 
+
+```{r}
+#| echo: false
+anova(m3)
+```
+
+What is this telling us? 
+
+# It's all the same in regression! 
+
+## Regression 
+
+-- Quantitative Response Variable 
+
+-- Can have more than 2 explanatory variables (categorical + quantitative)
+
+The questions we ask, and how we ask them are fundementally the same as what we just did with Two-Way ANOVA! 
+
+## Context 
+
+A researcher is interested in understanding which characteristics are associated with chick weight. They collect information about the type of feed each chick receives, its feather density, and its activity level.
+
+The researcher wants to investigate whether the relationship between weight and feather density depend on feed type.
+
+```{r}
+#| echo: false
+set.seed(123)
+
+chickwts$feather_density <- 
+  20 + 0.15 * chickwts$weight + 
+  rnorm(nrow(chickwts), 0, 3)
+
+chickwts$activity <- 
+  rnorm(nrow(chickwts), 50, 10)
+```
+
+## The plot 
+
+```{r}
+#| echo: false
+library(tidyverse)
+
+ggplot(chickwts, 
+       aes(x = feather_density, 
+           y = weight, 
+           color = feed)) +
+  geom_point(size = 2) +
+  geom_smooth(method = "lm", 
+              se = FALSE) +
+  labs(
+    title = "Chick Weight vs. Feather Density by Feed Type",
+    x = "Feather Density",
+    y = "Chick Weight (grams)",
+    color = "Feed Type"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(
+      angle = 90, vjust = 0.5, hjust = 0.5
+    )
+  )
+```
+
+## Exploring our model{.smaller} 
+
+```{r}
+m4 <- lm(weight ~ feed*feather_density, data = chickwts)
+summary(m4)
+```
+
+## Hypothesis Test 
+
+$Ho:$
+
+$Ha:$
+
+## Hypothesis Test 
+
+$Ho:$ The relationship between mean weight and feather density does not depend on feed type, at the population level.
+
+$Ha:$ The relationship between mean weight and feather density does depend on feed type, at the population level.
+
+## Hypothesis Test
+
+$Ho: \beta_7 = \beta_8 = \beta_9 = \beta_{10}$
+
+$Ha:$ At least one $\beta_j$ is $\neq$ 0 for j = 7, 8, 9, 10. 
+
+## Assumptions 
+
+-- Independence - how we take our sample
+
+-- Equal Variance - Residual vs Fitted Plot
+
+-- Normality of residuals - Normal QQ Plot
+
+-- Linearity - Residual vs Fitted
+
+-- Nested Models (full and reduced)
+
+## Output
+
+```{r}
+anova(m4)
+```
+
+What does this tell us? 
+
+## The Math 
+
+$$
+SS_{\text{Interaction}} = RSS_{\text{Additive}} - RSS_{\text{Interaction}} = \sum_{i=1}^{N} (\hat{Y}_{i,\text{Interaction}} - \hat{Y}_{i,\text{Additive}})^2
+
+df_{\text{Interaction}} = k - 1
+
+MS_{\text{Interaction}} = \frac{SS_{\text{Interaction}}}{k - 1}
+
+MS_{\text{Error}} = \frac{RSS_{\text{Interaction}}}{N - 2k}
+
+F = \frac{MS_{\text{Interaction}}}{MS_{\text{Error}}}
+$$
+
+## Additive Research Questions 
+
+1. Does feather density have a significant linear relationship with chick weight, after controlling for feed type, at the population level?
+
+2. Does mean chick weight differ across feed types, after controlling for feather density, at the population level?
+
+## The plot 
+
+```{r}
+#| echo: false
+library(tidyverse)
+
+model_add <- lm(weight ~ feather_density + feed, data = chickwts)
+
+pred_data <- expand_grid(
+  feather_density = seq(
+    min(chickwts$feather_density),
+    max(chickwts$feather_density),
+    length.out = 100
+  ),
+  feed = levels(chickwts$feed)
+) |>
+  mutate(predicted_weight = predict(model_add, newdata = pick(everything())))
+
+ggplot(chickwts, aes(x = feather_density, y = weight, color = feed)) +
+  geom_point() +
+  geom_line(
+    data = pred_data,
+    aes(y = predicted_weight),
+    linewidth = 1
+  ) +
+  labs(
+    title = "Additive Model: Chick Weight vs. Feather Density",
+    x = "Feather Density",
+    y = "Predicted Chick Weight (grams)",
+    color = "Feed Type"
+  ) +
+  theme_minimal()
+```
+
+What do we think? 
+
+## Output
+
+```{r}
+#| echo: false
+
+m5 <- lm(weight ~ feather_density + feed, data = chickwts)
+summary(m5)
+```
+
+## Output
+
+```{r}
+#| echo: false
+
+anova(m5)
+```
+
+# Questions 
+
+## Reminder
+
+Things don't change if we are working with quantitative variables! Don't be surprised if you see this on the final exam. 
+
+Note: Unlike with a categorical variable, we can perform a t-test to answer our question OR a F-test, because our variables don't have coefficients for each level. See earlier regression slides for example!
+
+## Context{.smaller}
+
+A researcher wants to investigate whether preferred transportation method is associated with employment type. They survey individuals who are employed full-time, part-time, or self-employed and record whether each person primarily uses a car, bus, or bicycle for transportation. The researcher wants to determine whether the distribution of transportation preferences differs across the three employment groups.
+
+```{r}
+transport_data <- data.frame(
+  Employment = rep(c("Full-Time", "Part-Time", "Self-Employed"), each = 3),
+  Transportation = rep(c("Car", "Bus", "Bike"), 3),
+  Count = c(
+    65, 20, 15,
+    25, 35, 20,
+    30, 10, 40
+  )
+)
+
+transport_table <- xtabs(Count ~ Employment + Transportation,
+                         data = transport_data)
+
+transport_table
+```
+
+## Chi-square
+
+Independence vs Goodness of Fit
+
+## Chi-square
+
+Both have the same idea, but... 
+
+Goodness of Fit: Single categorical variable vs values from a theoretical distribution 
+Independence: Two categorical variables
+
+## Assumptions 
+
+-- Independence
+
+-- Expected Counts 
+
+$E_{ij} = \frac{(\text{Row Total}_i)(\text{Column Total}_j)}{\text{Grand Total}}$
+
+## Expected Counts
+
+```{r}
+chisq.test(transport_table)$expected
+```
+
+## What do we think?
+
+```{r}
+chisq.test(transport_table)$expected
+
+transport_table
+```
+
+## test statistic
+
+$\chi^2 = \sum_{i=1}^{r}\sum_{j=1}^{c} \frac{(O_{ij} - E_{ij})^2}{E_{ij}}$
+
+## output
+
+```{r}
+chisq.test(transport_table)
+```
+
+What is this telling us? 
+
+how was the p-value calculated?

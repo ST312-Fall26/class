@@ -1,0 +1,76 @@
+---
+title: ""
+format: pdf
+---
+
+#### Formula Sheet
+
+$df = n - 1$ - single mean t-test 
+
+$df = \min(n_1 - 1, n_2 - 1)$ - difference in mean t-test
+
+---
+
+**Chi-Square & One-Way ANOVA**
+
+$\chi^2 = \sum \frac{(O - E)^2}{E}$
+
+$E_{ij} = \frac{(\text{row total}_i)(\text{column total}_j)}{\text{grand total}}$
+
+$E_i = n p_i$ *(where $n$ is the total sample size and $p_i$ is the hypothesized probability in category $i$)*
+
+$df = (r-1) \cdot (c-1)$ 
+
+$df = k - 1$
+
+$F = \frac{MS_{\text{between}}}{MS_{\text{within}}} = \frac{SS_{\text{between}}/(k-1)}{SS_{\text{within}}/(N-k)}$
+
+$\text{SS}_{\text{Between}} = \sum_{i=1}^{k} n_i (\bar{X}_i - \bar{X}_{\text{grand}})^2$
+
+$\text{SS}_{\text{Within}} = \sum_{i=1}^{n_i} \sum_{j=1}^{j} (X_{ij} - \bar{X}_j)^2$
+
+$df_{\text{numerator}} = k-1$
+
+$df_{\text{denominator}} = N-k$
+
+All pairwise comparisons: $\frac{k(k-1)}{2}$
+
+---
+
+**Two-Way ANOVA**
+
+$F_A = \frac{MS_A}{MSE}$, $\quad F_B = \frac{MS_B}{MSE}$, $\quad F_{A \times B} = \frac{MS_{A \times B}}{MSE}$
+
+$MS_{\text{effect}} = \frac{SS_{\text{effect}}}{df_{\text{effect}}}$ *(where effect is $A$, $B$, or $A \times B$)*, $\quad MSE = \frac{SSE}{df_{\text{Error}}}$
+
+$df_A = a - 1$, $\quad df_B = b - 1$, $\quad df_{A \times B} = (a-1)(b-1)$, $\quad df_{\text{Total}} = N - 1$
+
+$df_{\text{Error (interaction)}} = N - ab$, $\quad df_{\text{Error (additive)}} = N - a - b + 1$
+
+---
+
+**Simple & Multiple Linear Regression**
+
+Residual sum of squares ($SSE$): $SSE = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2 = \sum_{i=1}^{N} e_i^2$
+
+Simple linear regression model: $\hat{y} = b_0 + b_1 x$
+
+Multiple linear regression (additive): $\hat{y} = b_0 + b_1 x_1 + b_2 x_2$
+
+Multiple linear regression (interaction): $\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + b_3 x_1 x_2$
+
+$t = \frac{b_i - 0}{SE(b_i)}$
+
+$F$-test: $F = \frac{(SSE_{\text{reduced}} - SSE_{\text{full}}) / (df_{\text{reduced}} - df_{\text{full}})}{MSE_{\text{full}}}$
+
+Confidence interval for mean response: $\hat{y} \pm t^* \cdot SE(\hat{y})$
+
+Confidence interval for slope ($\beta_1$): $b_1 \pm t^* \cdot SE(b_1)$
+
+Prediction interval for individual response: $\hat{y} \pm t^* \cdot SE(\text{prediction})$
+
+$df_{\text{SLR}} = N - 2$ - t-test
+
+$df_{\text{MLR residual}} = N - p - 1$ *(where $p$ is the number of coefficients in the model, excluding the intercept)* -  t-test
+
+![](images/ci-level-pick.png){fig-align="center"}
