@@ -166,7 +166,7 @@
 <p>I’m interested in comparing chickens mean weight across the different fee</p>
 <p>Anonymous (1948) Biometrika, 35, 214.</p>
 </section>
-<section id="context-1" class="slide level2">
+<section id="context-1" class="slide level2 smaller">
 <h2>Context</h2>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -218,7 +218,7 @@ F = \frac{MS_{\text{Between}}}{MS_{\text{Within}}}
 \]</span> <span class="math inline">\(df_{\text{Between}} = k - 1\)</span> (also known as numerator df)</p>
 <p><span class="math inline">\(df_{\text{Between}} = N - k\)</span> (also known as denominator df)</p>
 </section>
-<section id="output" class="slide level2">
+<section id="output" class="slide level2 smaller">
 <h2>Output</h2>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -245,7 +245,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p>… with a twist!</p>
 <p>When we do a bunch of tests, we inflate our family-wise error rate (<span class="math inline">\(\alpha\)</span>)!</p>
 <p>We account for this use Tukey’s HSD or Bonferroni! Because we are searching across all comparisons, we will use Tukey’s HSD.</p>
-<p>## Tukey’s HSD{.smaller}</p>
+</section>
+<section id="tukeys-hsd" class="slide level2 smaller">
+<h2>Tukey’s HSD</h2>
 <p>How did Tukey’s account for our inflated <span class="math inline">\(alpha\)</span>? How can we read this output?</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -401,9 +403,68 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h2>Regression</h2>
 <p>– Quantitative Response Variable</p>
 <p>– Can have more than 2 explanatory variables (categorical + quantitative)</p>
-<p>The questions we ask, and how we ask them are fundementally the same as what we just did with Two-Way ANOVA!</p>
+<p>The questions we ask, and how we ask them are fundamentally the same as what we just did with Two-Way ANOVA!</p>
 </section>
 <section id="context-3" class="slide level2">
+<h2>Context</h2>
+<p>A researcher is interested in understanding which characteristics are associated with chick weight. THey want to look at the relationship between chick weight and feather density.</p>
+</section>
+<section id="simple-linear-regression" class="slide level2 smaller">
+<h2>Simple Linear Regression</h2>
+
+<img data-src="final_review_slides_files/figure-revealjs/unnamed-chunk-15-1.png" width="960" class="r-stretch"><p>– How was this line fit?</p>
+</section>
+<section id="interpret-coefficients" class="slide level2 smaller">
+<h2>Interpret coefficients</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = weight ~ feather_density, data = chickwts)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-39.362 -12.423   0.908  11.887  36.143 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)     -120.5386    11.0040  -10.95   &lt;2e-16 ***
+feather_density    6.4291     0.1818   35.37   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 17.98 on 69 degrees of freedom
+Multiple R-squared:  0.9477,    Adjusted R-squared:  0.947 
+F-statistic:  1251 on 1 and 69 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+</section>
+<section id="testing-for-a-linear-relationship" class="slide level2 smaller">
+<h2>Testing for a linear relationship</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = weight ~ feather_density, data = chickwts)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-39.362 -12.423   0.908  11.887  36.143 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)     -120.5386    11.0040  -10.95   &lt;2e-16 ***
+feather_density    6.4291     0.1818   35.37   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 17.98 on 69 degrees of freedom
+Multiple R-squared:  0.9477,    Adjusted R-squared:  0.947 
+F-statistic:  1251 on 1 and 69 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+</section>
+<section id="context-4" class="slide level2">
 <h2>Context</h2>
 <p>A researcher is interested in understanding which characteristics are associated with chick weight. They collect information about the type of feed each chick receives, its feather density, and its activity level.</p>
 <p>The researcher wants to investigate whether the relationship between weight and feather density depend on feed type.</p>
@@ -411,7 +472,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <section id="the-plot-2" class="slide level2">
 <h2>The plot</h2>
 
-<img data-src="final_review_slides_files/figure-revealjs/unnamed-chunk-15-1.png" width="960" class="r-stretch"></section>
+<img data-src="final_review_slides_files/figure-revealjs/unnamed-chunk-19-1.png" width="960" class="r-stretch"></section>
 <section id="exploring-our-model" class="slide level2 smaller">
 <h2>Exploring our model</h2>
 <div class="cell">
@@ -470,7 +531,7 @@ F-statistic: 108.1 on 11 and 59 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p>– Linearity - Residual vs Fitted</p>
 <p>– Nested Models (full and reduced)</p>
 </section>
-<section id="output-3" class="slide level2">
+<section id="output-3" class="slide level2 smaller">
 <h2>Output</h2>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -490,11 +551,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="the-math" class="slide level2">
 <h2>The Math</h2>
-<p>$$ SS_{} = RSS_{} - RSS_{} = <em>{i=1}^{N} (</em>{i,} - _{i,})^2</p>
-<p>df_{} = k - 1</p>
-<p>MS_{} = </p>
-<p>MS_{} = </p>
-<p>F = $$</p>
+<p><span class="math inline">\(SS_{\text{Interaction}} = RSS_{\text{Additive}} - RSS_{\text{Interaction}} = \sum_{i=1}^{N} (\hat{Y}_{i,\text{Interaction}} - \hat{Y}_{i,\text{Additive}})^2\)</span></p>
+<p><span class="math inline">\(df_{\text{Interaction}} = k - 1\)</span></p>
+<p><span class="math inline">\(MS_{\text{Interaction}} = \frac{SS_{\text{Interaction}}}{k - 1}\)</span></p>
+<p><span class="math inline">\(MS_{\text{Error}} = \frac{RSS_{\text{Interaction}}}{N - 2k}\)</span></p>
+<p><span class="math inline">\(F = \frac{MS_{\text{Interaction}}}{MS_{\text{Error}}}\)</span></p>
 </section>
 <section id="additive-research-questions" class="slide level2">
 <h2>Additive Research Questions</h2>
@@ -506,9 +567,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <section id="the-plot-3" class="slide level2">
 <h2>The plot</h2>
 
-<img data-src="final_review_slides_files/figure-revealjs/unnamed-chunk-18-1.png" width="960" class="r-stretch"><p>What do we think?</p>
+<img data-src="final_review_slides_files/figure-revealjs/unnamed-chunk-22-1.png" width="960" class="r-stretch"><p>What do we think?</p>
 </section>
-<section id="output-4" class="slide level2">
+<section id="output-4" class="slide level2 smaller">
 <h2>Output</h2>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -538,7 +599,7 @@ F-statistic: 203.8 on 6 and 64 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </section>
-<section id="output-5" class="slide level2">
+<section id="output-5" class="slide level2 smaller">
 <h2>Output</h2>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -564,7 +625,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p>Things don’t change if we are working with quantitative variables! Don’t be surprised if you see this on the final exam.</p>
 <p>Note: Unlike with a categorical variable, we can perform a t-test to answer our question OR a F-test, because our variables don’t have coefficients for each level. See earlier regression slides for example!</p>
 </section>
-<section id="context-4" class="slide level2 smaller">
+<section id="context-5" class="slide level2 smaller">
 <h2>Context</h2>
 <p>A researcher wants to investigate whether preferred transportation method is associated with employment type. They survey individuals who are employed full-time, part-time, or self-employed and record whether each person primarily uses a car, bus, or bicycle for transportation. The researcher wants to determine whether the distribution of transportation preferences differs across the three employment groups.</p>
 <div class="cell">

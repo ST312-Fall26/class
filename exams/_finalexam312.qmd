@@ -640,7 +640,7 @@ d) $\chi^2$
 \vspace{2cm}
 
 
-8. Below is the distribution associated with the test above. On the graph, clearly show (by drawing) how the p-value was calculated. That is,show me where the p-value is calculated, and label the appropriate degrees of freedom for the F-distribution in the title of the plot. Your answer does not need a written explanation. You will be assessed based on your visualization.
+8. Below is the distribution associated with the test above. On the graph, clearly show (by drawing) how the p-value was calculated. That is, show me where the p-value is calculated, and label the appropriate degrees of freedom for the F-distribution in the title of the plot. Your answer does not need a written explanation. You will be assessed based on your visualization.
 
 ```{r}
 #| echo: false

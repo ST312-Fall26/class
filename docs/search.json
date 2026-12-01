@@ -10824,7 +10824,18 @@
     "href": "final_review_slides.html#pairwise-comparisons",
     "title": "ST312: Final Exam Review",
     "section": "Pairwise comparisons",
-    "text": "Pairwise comparisons\nA bunch of difference in means…\n… with a twist!\nWhen we do a bunch of tests, we inflate our family-wise error rate (\\(\\alpha\\))!\nWe account for this use Tukey’s HSD or Bonferroni! Because we are searching across all comparisons, we will use Tukey’s HSD.\n## Tukey’s HSD{.smaller}\nHow did Tukey’s account for our inflated \\(alpha\\)? How can we read this output?\n\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = weight ~ feed, data = chickwts)\n\n$feed\n                           diff         lwr       upr     p adj\nhorsebean-casein    -163.383333 -232.346876 -94.41979 0.0000000\nlinseed-casein      -104.833333 -170.587491 -39.07918 0.0002100\nmeatmeal-casein      -46.674242 -113.906207  20.55772 0.3324584\nsoybean-casein       -77.154762 -140.517054 -13.79247 0.0083653\nsunflower-casein       5.333333  -60.420825  71.08749 0.9998902\nlinseed-horsebean     58.550000  -10.413543 127.51354 0.1413329\nmeatmeal-horsebean   116.709091   46.335105 187.08308 0.0001062\nsoybean-horsebean     86.228571   19.541684 152.91546 0.0042167\nsunflower-horsebean  168.716667   99.753124 237.68021 0.0000000\nmeatmeal-linseed      58.159091   -9.072873 125.39106 0.1276965\nsoybean-linseed       27.678571  -35.683721  91.04086 0.7932853\nsunflower-linseed    110.166667   44.412509 175.92082 0.0000884\nsoybean-meatmeal     -30.480519  -95.375109  34.41407 0.7391356\nsunflower-meatmeal    52.007576  -15.224388 119.23954 0.2206962\nsunflower-soybean     82.488095   19.125803 145.85039 0.0038845",
+    "text": "Pairwise comparisons\nA bunch of difference in means…\n… with a twist!\nWhen we do a bunch of tests, we inflate our family-wise error rate (\\(\\alpha\\))!\nWe account for this use Tukey’s HSD or Bonferroni! Because we are searching across all comparisons, we will use Tukey’s HSD.",
+    "crumbs": [
+      "Slides",
+      "Final Review"
+    ]
+  },
+  {
+    "objectID": "final_review_slides.html#tukeys-hsd",
+    "href": "final_review_slides.html#tukeys-hsd",
+    "title": "ST312: Final Exam Review",
+    "section": "Tukey’s HSD",
+    "text": "Tukey’s HSD\nHow did Tukey’s account for our inflated \\(alpha\\)? How can we read this output?\n\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = weight ~ feed, data = chickwts)\n\n$feed\n                           diff         lwr       upr     p adj\nhorsebean-casein    -163.383333 -232.346876 -94.41979 0.0000000\nlinseed-casein      -104.833333 -170.587491 -39.07918 0.0002100\nmeatmeal-casein      -46.674242 -113.906207  20.55772 0.3324584\nsoybean-casein       -77.154762 -140.517054 -13.79247 0.0083653\nsunflower-casein       5.333333  -60.420825  71.08749 0.9998902\nlinseed-horsebean     58.550000  -10.413543 127.51354 0.1413329\nmeatmeal-horsebean   116.709091   46.335105 187.08308 0.0001062\nsoybean-horsebean     86.228571   19.541684 152.91546 0.0042167\nsunflower-horsebean  168.716667   99.753124 237.68021 0.0000000\nmeatmeal-linseed      58.159091   -9.072873 125.39106 0.1276965\nsoybean-linseed       27.678571  -35.683721  91.04086 0.7932853\nsunflower-linseed    110.166667   44.412509 175.92082 0.0000884\nsoybean-meatmeal     -30.480519  -95.375109  34.41407 0.7391356\nsunflower-meatmeal    52.007576  -15.224388 119.23954 0.2206962\nsunflower-soybean     82.488095   19.125803 145.85039 0.0038845",
     "crumbs": [
       "Slides",
       "Final Review"
@@ -10956,7 +10967,7 @@
     "href": "final_review_slides.html#regression",
     "title": "ST312: Final Exam Review",
     "section": "Regression",
-    "text": "Regression\n– Quantitative Response Variable\n– Can have more than 2 explanatory variables (categorical + quantitative)\nThe questions we ask, and how we ask them are fundementally the same as what we just did with Two-Way ANOVA!",
+    "text": "Regression\n– Quantitative Response Variable\n– Can have more than 2 explanatory variables (categorical + quantitative)\nThe questions we ask, and how we ask them are fundamentally the same as what we just did with Two-Way ANOVA!",
     "crumbs": [
       "Slides",
       "Final Review"
@@ -10965,6 +10976,50 @@
   {
     "objectID": "final_review_slides.html#context-3",
     "href": "final_review_slides.html#context-3",
+    "title": "ST312: Final Exam Review",
+    "section": "Context",
+    "text": "Context\nA researcher is interested in understanding which characteristics are associated with chick weight. THey want to look at the relationship between chick weight and feather density.",
+    "crumbs": [
+      "Slides",
+      "Final Review"
+    ]
+  },
+  {
+    "objectID": "final_review_slides.html#simple-linear-regression",
+    "href": "final_review_slides.html#simple-linear-regression",
+    "title": "ST312: Final Exam Review",
+    "section": "Simple Linear Regression",
+    "text": "Simple Linear Regression\n\n– How was this line fit?",
+    "crumbs": [
+      "Slides",
+      "Final Review"
+    ]
+  },
+  {
+    "objectID": "final_review_slides.html#interpret-coefficients",
+    "href": "final_review_slides.html#interpret-coefficients",
+    "title": "ST312: Final Exam Review",
+    "section": "Interpret coefficients",
+    "text": "Interpret coefficients\n\n\n\nCall:\nlm(formula = weight ~ feather_density, data = chickwts)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-39.362 -12.423   0.908  11.887  36.143 \n\nCoefficients:\n                 Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)     -120.5386    11.0040  -10.95   &lt;2e-16 ***\nfeather_density    6.4291     0.1818   35.37   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 17.98 on 69 degrees of freedom\nMultiple R-squared:  0.9477,    Adjusted R-squared:  0.947 \nF-statistic:  1251 on 1 and 69 DF,  p-value: &lt; 2.2e-16",
+    "crumbs": [
+      "Slides",
+      "Final Review"
+    ]
+  },
+  {
+    "objectID": "final_review_slides.html#testing-for-a-linear-relationship",
+    "href": "final_review_slides.html#testing-for-a-linear-relationship",
+    "title": "ST312: Final Exam Review",
+    "section": "Testing for a linear relationship",
+    "text": "Testing for a linear relationship\n\n\n\nCall:\nlm(formula = weight ~ feather_density, data = chickwts)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-39.362 -12.423   0.908  11.887  36.143 \n\nCoefficients:\n                 Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)     -120.5386    11.0040  -10.95   &lt;2e-16 ***\nfeather_density    6.4291     0.1818   35.37   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 17.98 on 69 degrees of freedom\nMultiple R-squared:  0.9477,    Adjusted R-squared:  0.947 \nF-statistic:  1251 on 1 and 69 DF,  p-value: &lt; 2.2e-16",
+    "crumbs": [
+      "Slides",
+      "Final Review"
+    ]
+  },
+  {
+    "objectID": "final_review_slides.html#context-4",
+    "href": "final_review_slides.html#context-4",
     "title": "ST312: Final Exam Review",
     "section": "Context",
     "text": "Context\nA researcher is interested in understanding which characteristics are associated with chick weight. They collect information about the type of feed each chick receives, its feather density, and its activity level.\nThe researcher wants to investigate whether the relationship between weight and feather density depend on feed type.",
@@ -11055,7 +11110,7 @@
     "href": "final_review_slides.html#the-math",
     "title": "ST312: Final Exam Review",
     "section": "The Math",
-    "text": "The Math\n$$ SS_{} = RSS_{} - RSS_{} = {i=1}^{N} ({i,} - _{i,})^2\ndf_{} = k - 1\nMS_{} = \nMS_{} = \nF = $$",
+    "text": "The Math\n\\(SS_{\\text{Interaction}} = RSS_{\\text{Additive}} - RSS_{\\text{Interaction}} = \\sum_{i=1}^{N} (\\hat{Y}_{i,\\text{Interaction}} - \\hat{Y}_{i,\\text{Additive}})^2\\)\n\\(df_{\\text{Interaction}} = k - 1\\)\n\\(MS_{\\text{Interaction}} = \\frac{SS_{\\text{Interaction}}}{k - 1}\\)\n\\(MS_{\\text{Error}} = \\frac{RSS_{\\text{Interaction}}}{N - 2k}\\)\n\\(F = \\frac{MS_{\\text{Interaction}}}{MS_{\\text{Error}}}\\)",
     "crumbs": [
       "Slides",
       "Final Review"
@@ -11117,8 +11172,8 @@
     ]
   },
   {
-    "objectID": "final_review_slides.html#context-4",
-    "href": "final_review_slides.html#context-4",
+    "objectID": "final_review_slides.html#context-5",
+    "href": "final_review_slides.html#context-5",
     "title": "ST312: Final Exam Review",
     "section": "Context",
     "text": "Context\nA researcher wants to investigate whether preferred transportation method is associated with employment type. They survey individuals who are employed full-time, part-time, or self-employed and record whether each person primarily uses a car, bus, or bicycle for transportation. The researcher wants to determine whether the distribution of transportation preferences differs across the three employment groups.\n\n\n               Transportation\nEmployment      Bike Bus Car\n  Full-Time       15  20  65\n  Part-Time       20  35  25\n  Self-Employed   40  10  30",

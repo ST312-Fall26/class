@@ -62,7 +62,7 @@ I'm interested in comparing chickens mean weight across the different fee
 
 Anonymous (1948) Biometrika, 35, 214.
 
-## Context 
+## Context{.smaller} 
 
 ```{r}
 chickwts |>
@@ -140,7 +140,7 @@ $df_{\text{Between}} = k - 1$ (also known as numerator df)
 
 $df_{\text{Between}} = N - k$ (also known as denominator df)
 
-## Output 
+## Output{.smaller} 
 
 ```{r}
 #| echo: false
@@ -167,7 +167,8 @@ What does this process look like?
  
  We account for this use Tukey's HSD or Bonferroni! Because we are searching across all comparisons, we will use Tukey's HSD. 
  
- ## Tukey's HSD{.smaller}
+
+## Tukey's HSD{.smaller}
  
  How did Tukey's account for our inflated $alpha$? How can we read this output? 
  
@@ -371,7 +372,55 @@ What is this telling us?
 
 -- Can have more than 2 explanatory variables (categorical + quantitative)
 
-The questions we ask, and how we ask them are fundementally the same as what we just did with Two-Way ANOVA! 
+The questions we ask, and how we ask them are fundamentally the same as what we just did with Two-Way ANOVA! 
+
+## Context 
+
+A researcher is interested in understanding which characteristics are associated with chick weight. THey want to look at the relationship between chick weight and feather density.
+
+## Simple Linear Regression{.smaller} 
+
+```{r}
+#| echo: false
+set.seed(123)
+
+chickwts$feather_density <- 
+  20 + 0.15 * chickwts$weight + 
+  rnorm(nrow(chickwts), 0, 3)
+
+chickwts$activity <- 
+  rnorm(nrow(chickwts), 50, 10)
+```
+
+```{r}
+#| echo: false 
+
+chickwts |>
+  ggplot(
+    aes(x = feather_density, y = weight)
+  ) + 
+  geom_point() +
+  geom_smooth(method = "lm", se = F)
+```
+
+-- How was this line fit? 
+
+## Interpret coefficients{.smaller}
+
+```{r}
+mtue <- lm(weight ~ feather_density, data = chickwts)
+summary(mtue)
+```
+
+
+## Testing for a linear relationship{.smaller} 
+
+
+```{r}
+mtue <- lm(weight ~ feather_density, data = chickwts)
+summary(mtue)
+```
+
 
 ## Context 
 
@@ -455,7 +504,7 @@ $Ha:$ At least one $\beta_j$ is $\neq$ 0 for j = 7, 8, 9, 10.
 
 -- Nested Models (full and reduced)
 
-## Output
+## Output{.smaller}
 
 ```{r}
 anova(m4)
@@ -465,17 +514,17 @@ What does this tell us?
 
 ## The Math 
 
-$$
-SS_{\text{Interaction}} = RSS_{\text{Additive}} - RSS_{\text{Interaction}} = \sum_{i=1}^{N} (\hat{Y}_{i,\text{Interaction}} - \hat{Y}_{i,\text{Additive}})^2
 
-df_{\text{Interaction}} = k - 1
+$SS_{\text{Interaction}} = RSS_{\text{Additive}} - RSS_{\text{Interaction}} = \sum_{i=1}^{N} (\hat{Y}_{i,\text{Interaction}} - \hat{Y}_{i,\text{Additive}})^2$
 
-MS_{\text{Interaction}} = \frac{SS_{\text{Interaction}}}{k - 1}
+$df_{\text{Interaction}} = k - 1$
 
-MS_{\text{Error}} = \frac{RSS_{\text{Interaction}}}{N - 2k}
+$MS_{\text{Interaction}} = \frac{SS_{\text{Interaction}}}{k - 1}$
 
-F = \frac{MS_{\text{Interaction}}}{MS_{\text{Error}}}
-$$
+$MS_{\text{Error}} = \frac{RSS_{\text{Interaction}}}{N - 2k}$
+
+$F = \frac{MS_{\text{Interaction}}}{MS_{\text{Error}}}$
+
 
 ## Additive Research Questions 
 
@@ -519,7 +568,7 @@ ggplot(chickwts, aes(x = feather_density, y = weight, color = feed)) +
 
 What do we think? 
 
-## Output
+## Output{.smaller}
 
 ```{r}
 #| echo: false
@@ -528,7 +577,7 @@ m5 <- lm(weight ~ feather_density + feed, data = chickwts)
 summary(m5)
 ```
 
-## Output
+## Output{.smaller}
 
 ```{r}
 #| echo: false
