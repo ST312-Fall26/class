@@ -376,7 +376,7 @@ The questions we ask, and how we ask them are fundamentally the same as what we 
 
 ## Context 
 
-A researcher is interested in understanding which characteristics are associated with chick weight. THey want to look at the relationship between chick weight and feather density.
+A researcher is interested in understanding which characteristics are associated with chick weight. They want to look at the relationship between chick weight and feather density.
 
 ## Simple Linear Regression{.smaller} 
 
@@ -515,7 +515,9 @@ What does this tell us?
 ## The Math 
 
 
-$SS_{\text{Interaction}} = RSS_{\text{Additive}} - RSS_{\text{Interaction}} = \sum_{i=1}^{N} (\hat{Y}_{i,\text{Interaction}} - \hat{Y}_{i,\text{Additive}})^2$
+$SS_{\text{Interaction}} = RSS_{\text{Additive}} - RSS_{\text{Interaction}}$ 
+
+$= \sum_{i=1}^{N} (\hat{Y}_{i,\text{Interaction}} - \hat{Y}_{i,\text{Additive}})^2$
 
 $df_{\text{Interaction}} = k - 1$
 

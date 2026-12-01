@@ -10978,7 +10978,7 @@
     "href": "final_review_slides.html#context-3",
     "title": "ST312: Final Exam Review",
     "section": "Context",
-    "text": "Context\nA researcher is interested in understanding which characteristics are associated with chick weight. THey want to look at the relationship between chick weight and feather density.",
+    "text": "Context\nA researcher is interested in understanding which characteristics are associated with chick weight. They want to look at the relationship between chick weight and feather density.",
     "crumbs": [
       "Slides",
       "Final Review"
@@ -11110,7 +11110,7 @@
     "href": "final_review_slides.html#the-math",
     "title": "ST312: Final Exam Review",
     "section": "The Math",
-    "text": "The Math\n\\(SS_{\\text{Interaction}} = RSS_{\\text{Additive}} - RSS_{\\text{Interaction}} = \\sum_{i=1}^{N} (\\hat{Y}_{i,\\text{Interaction}} - \\hat{Y}_{i,\\text{Additive}})^2\\)\n\\(df_{\\text{Interaction}} = k - 1\\)\n\\(MS_{\\text{Interaction}} = \\frac{SS_{\\text{Interaction}}}{k - 1}\\)\n\\(MS_{\\text{Error}} = \\frac{RSS_{\\text{Interaction}}}{N - 2k}\\)\n\\(F = \\frac{MS_{\\text{Interaction}}}{MS_{\\text{Error}}}\\)",
+    "text": "The Math\n\\(SS_{\\text{Interaction}} = RSS_{\\text{Additive}} - RSS_{\\text{Interaction}}\\)\n\\(= \\sum_{i=1}^{N} (\\hat{Y}_{i,\\text{Interaction}} - \\hat{Y}_{i,\\text{Additive}})^2\\)\n\\(df_{\\text{Interaction}} = k - 1\\)\n\\(MS_{\\text{Interaction}} = \\frac{SS_{\\text{Interaction}}}{k - 1}\\)\n\\(MS_{\\text{Error}} = \\frac{RSS_{\\text{Interaction}}}{N - 2k}\\)\n\\(F = \\frac{MS_{\\text{Interaction}}}{MS_{\\text{Error}}}\\)",
     "crumbs": [
       "Slides",
       "Final Review"
