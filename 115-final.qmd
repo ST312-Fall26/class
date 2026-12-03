@@ -1,0 +1,57 @@
+---
+title: "Final Exam"
+subtitle: "ST-115"
+date: "December 3rd"
+format: 
+  revealjs:
+    theme: [dark, slides.scss]
+filters: 
+- webr
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+## Announcements
+
+-- Don’t cheat. It sucks for all of us
+
+-- This exam is worth 25% of your grade 
+
+-- All other assessments have been graded; I will rysync Gradescope with Gradebook today
+
+## 
+
+<div class="big-clock" id="clock" style="margin-bottom: 50px;"></div>
+
+<script>
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString();
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+<style>
+.big-clock {
+  font-size: 1em;
+  transform: scale(3);
+  font-weight: bold;
+  text-align: center;
+}
+</style>
+
+
+\vspace{2mm}
+
+-- **Detailed but concise**! Please do not write paragraphs for each short answer response. You will not finish the exam. 
+
+-- Skip questions you do not know. There are a lot of questions (211 points) to help you best demonstrate your complete understanding of the 115 learning objectives. 
+
+-- Answer exactly what the question is asking (nothing more)
+
+-- Circle your answers to MC/TF as clear as possible
+
+-- Please write as legible as possible

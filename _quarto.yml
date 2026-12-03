@@ -97,6 +97,10 @@ website:
             text: "Day-26"
           - href: final_review_slides.qmd
             text: "Final Review"
+          - href: 115-final.qmd
+            text: "final slide 115"
+          - href: 312-final-slide.qmd
+            text: "final slide 312"
 format:
   html:
     theme: cosmo

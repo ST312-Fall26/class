@@ -1,0 +1,70 @@
+---
+title: "Exam-2"
+subtitle: "ST312"
+date: "December 3rd, 2026"
+format: 
+  revealjs:
+    theme: [dark, slides.scss]
+filters: 
+- webr
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+## Announcements{.smaller}
+
+-- Don’t cheat. It sucks for all of us
+
+-- This exam is worth 30% of your grade 
+
+-- You may use a calculator and your 🧠
+
+-- Every other assessment is graded 
+
+-- EC for the statistics experience has been added; homework-4 will be added when I grade the final
+
+-- Gradescope and the Gradebook have been re-synced 
+
+
+## 
+
+<div class="big-clock" id="clock" style="margin-bottom: 50px;"></div>
+
+<script>
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString();
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+<style>
+.big-clock {
+  font-size: 1em;
+  transform: scale(3);
+  font-weight: bold;
+  text-align: center;
+}
+</style>
+
+
+\vspace{2mm}
+
+-- **MOST APPROPRIATE** means exactly that. Anova and Chi-square are flexible tools; sometimes there are tools that are more simple to use, and thus more appropriate. 
+
+-- Skip questions you do not know 
+
+-- Answer exactly what the question is asking (nothing more)
+
+-- Show your work! Demonstrate your understanding! I can not make assumptions when grading
+
+-- Circle your answers to MC/TF as clear as possible
+
+-- There is a formula sheet on the back you may/may not need
+
+-- Write as clearly as possible
+
+
